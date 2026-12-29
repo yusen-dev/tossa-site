@@ -9,6 +9,13 @@
   <meta name="description" content="Pick one photo from each month and make a year-in-review collage. Reframe your photos and download a 4:5 JPEG in your browser. Free, no uploads or sign-up.">
   <meta name="theme-color" content="#f6fbff">
   <link rel="canonical" href="https://yusen-dev.github.io/tossa-site/year-in-photos/">
+  <link rel="alternate" hreflang="en" href="https://yusen-dev.github.io/tossa-site/year-in-photos/">
+  <link rel="alternate" hreflang="de" href="https://yusen-dev.github.io/tossa-site/year-in-photos/de/">
+  <link rel="alternate" hreflang="fr" href="https://yusen-dev.github.io/tossa-site/year-in-photos/fr/">
+  <link rel="alternate" hreflang="es" href="https://yusen-dev.github.io/tossa-site/year-in-photos/es/">
+  <link rel="alternate" hreflang="it" href="https://yusen-dev.github.io/tossa-site/year-in-photos/it/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://yusen-dev.github.io/tossa-site/year-in-photos/zh-hans/">
+  <link rel="alternate" hreflang="x-default" href="https://yusen-dev.github.io/tossa-site/year-in-photos/">
   <link rel="icon" href="../assets/tossa.png">
   <link rel="stylesheet" href="../tossa.css">
   <link rel="stylesheet" href="year.css">
@@ -24,26 +31,32 @@
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {
-    "@context":"https://schema.org",
-    "@type":"WebApplication",
-    "name":"Year in Photos by Tossa",
-    "url":"https://yusen-dev.github.io/tossa-site/year-in-photos/",
-    "description":"A free photo collage maker for arranging twelve monthly highlights into one JPEG in your browser.",
-    "applicationCategory":"MultimediaApplication",
-    "operatingSystem":"Any",
-    "browserRequirements":"JavaScript and HTML Canvas",
-    "image":"https://yusen-dev.github.io/tossa-site/year-in-photos/preview.jpg",
-    "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Year in Photos by Tossa",
+    "url": "https://yusen-dev.github.io/tossa-site/year-in-photos/",
+    "description": "A free photo collage maker for arranging twelve monthly highlights into one JPEG in your browser.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "JavaScript and HTML Canvas",
+    "image": "https://yusen-dev.github.io/tossa-site/year-in-photos/preview.jpg",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "inLanguage": "en"
   }
   </script>
+  <script type="application/json" id="year-copy">{"cover":"A year in photos","credit":"Made with Tossa","loading":"Opening photos…","full":"All months filled","more":"Add photos","count":"{n} of 12 · Tap a photo to reframe, move or replace it","prompt":"Tap any month to add a picture","filled":"{y} collage with {n} of 12 months filled","sample":"Example layout for twelve monthly photos","edit":"Edit","add":"Add","editMonth":"Edit photo for {m}","addMonth":"Add photo for {m}","jpegFail":"Couldn’t prepare the JPEG. Try smaller pictures or free some device memory.","readFail":"Couldn’t open {n}. Try a JPEG or PNG under 40 MB.","extra":"All months filled. Skipped {n} extra.","horizontal":"Reframe left to right","vertical":"Reframe top to bottom","shareFail":"Sharing isn’t available here. Use Save JPEG instead."}</script>
   <script src="../tossa.js" defer></script>
-  <script src="year.js" defer></script>
+  <script src="year.js?i18n=1" defer></script>
 </head>
 <body>
   <div class="wash" aria-hidden="true"></div>
   <header class="rail top">
-    <a class="logo" href="../" aria-label="Tossa home"><img src="../assets/tossa.png" width="44" height="44" alt="">Tossa</a>
-    <nav aria-label="Main"><a href="../try/">Try Tossa</a><a href="../organize-iphone-photos/">Photo guide</a><a class="nav-get" href="https://apps.apple.com/app/apple-store/id6845891905?pt=129442141&amp;ct=tossaYearInPhotos&amp;mt=8" target="_blank" rel="noopener">Get Tossa <span aria-hidden="true">↗</span></a></nav>
+    <a class="logo" href="../" aria-label="Tossa home" target="_blank" rel="noopener"><img src="../assets/tossa.png" width="44" height="44" alt="">Tossa</a>
+    <nav aria-label="Main"><a href="../try/" target="_blank" rel="noopener">Try Tossa</a><a href="../organize-iphone-photos/" target="_blank" rel="noopener">Photo guide</a><a class="nav-get" href="https://apps.apple.com/app/apple-store/id6845891905?pt=129442141&amp;ct=tossaYearInPhotos&amp;mt=8" target="_blank" rel="noopener">Get Tossa <span aria-hidden="true">↗</span></a></nav>
   </header>
   <main>
     <section class="rail studio" aria-label="Collage maker">
@@ -52,11 +65,11 @@
         <h1>Your year in<br><span>12 photos.</span></h1>
         <p class="lead">Pick one picture from each month. Make a year-in-review collage you can save or share.</p>
         <div class="choose">
-          <button type="button" class="primary" id="choose" disabled><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="4"/><path d="m3 16 5-5 4.5 4.5 3-3 5.5 5.5"/><circle cx="15.5" cy="8.5" r="1.5"/></svg><span>Choose photos</span></button>
+          <button type="button" class="primary" id="choose" disabled><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="4"></rect><path d="m3 16 5-5 4.5 4.5 3-3 5.5 5.5"></path><circle cx="15.5" cy="8.5" r="1.5"></circle></svg><span>Choose photos</span></button>
           <input hidden type="file" id="picker" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,.jpg,.jpeg,.heic,.heif" multiple>
           <button type="button" class="subtle" id="reset" hidden>Clear all</button>
         </div>
-        <p class="small private"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><rect x="3.5" y="8" width="13" height="10" rx="2"/><path d="M6 8V6a4 4 0 1 1 8 0v2m-4 4v2"/></svg>Photos stay in this tab. No uploads or sign-up.</p>
+        <p class="small private"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><rect x="3.5" y="8" width="13" height="10" rx="2"></rect><path d="M6 8V6a4 4 0 1 1 8 0v2m-4 4v2"></path></svg>Photos stay in this tab. No uploads or sign-up.</p>
         <p class="notice" id="notice" role="status"></p>
         <noscript>Enable JavaScript to make your collage. You can still read the photo tips below.</noscript>
       </div>
@@ -82,7 +95,7 @@
           <label><input id="credit" type="checkbox" checked>Tossa credit</label>
         </div>
         <div class="exports">
-          <a class="primary" aria-disabled="true" id="download">Save JPEG</a>
+          <a class="primary" aria-disabled="true" id="download" target="_blank" rel="noopener">Save JPEG</a>
           <button type="button" id="share" class="outline" hidden>Share</button>
         </div>
         <p class="small" id="spec">2160 × 2700 px · 4:5 · Save before leaving this page.</p>
@@ -119,7 +132,8 @@
       <details><summary>Who took the sample photos?</summary><p>Example photos in calendar order, from Unsplash by <a rel="noreferrer" target="_blank" href="https://unsplash.com/photos/Ni4NgA64TFQ">Alberto Restifo</a>, <a rel="noreferrer" target="_blank" href="https://unsplash.com/photos/UWRqlJcDCXA">Carli Jean</a>, <a rel="noreferrer" target="_blank" href="https://unsplash.com/photos/YnfGtpt2gf4">Arvee Marie</a>, <a rel="noreferrer" target="_blank" href="https://unsplash.com/photos/agkblvPff5U">Linh Nguyen</a>, <a rel="noreferrer" target="_blank" href="https://unsplash.com/photos/SdSc4sWVMRU">Jeff Sheldon</a>, <a rel="noreferrer" target="_blank" href="https://unsplash.com/photos/FjjUVn_KHLU">Glen Carrie</a>, <a rel="noreferrer" target="_blank" href="https://unsplash.com/photos/TDahcrcPhhA">Ma. Alejandra</a>, <a rel="noreferrer" target="_blank" href="https://unsplash.com/photos/D62hQefhteg">Ilya</a>, <a rel="noreferrer" target="_blank" href="https://unsplash.com/photos/aViOQZzikVs">Luca Zanon</a>, <a rel="noreferrer" target="_blank" href="https://unsplash.com/photos/8wTPqxlnKM4">André Spieker</a>, <a rel="noreferrer" target="_blank" href="https://unsplash.com/photos/n7n-nkadHRM">Chris Brignola</a> and <a rel="noreferrer" target="_blank" href="https://unsplash.com/photos/jTeQavJjBDs">Jeff Sheldon</a>.</p></details>
     </section>
   </main>
-  <footer class="rail"><span>© 2026 Tianyu Jiang</span><nav aria-label="Footer"><a href="../">Tossa</a><a href="../support/">Support</a><a href="../privacy/">App privacy</a></nav></footer>
+  <nav class="rail languages" aria-label="Language"><span lang="en" aria-current="page">English</span> <a lang="de" hreflang="de" href="./de/" target="_blank" rel="noopener">Deutsch</a> <a lang="fr" hreflang="fr" href="./fr/" target="_blank" rel="noopener">Français</a> <a lang="es" hreflang="es" href="./es/" target="_blank" rel="noopener">Español</a> <a lang="it" hreflang="it" href="./it/" target="_blank" rel="noopener">Italiano</a> <a lang="zh-Hans" hreflang="zh-Hans" href="./zh-hans/" target="_blank" rel="noopener">简体中文</a> </nav>
+  <footer class="rail"><span>© 2026 Tianyu Jiang</span><nav aria-label="Footer"><a href="../" target="_blank" rel="noopener">Tossa</a><a href="../support/" target="_blank" rel="noopener">Support</a><a href="../privacy/" target="_blank" rel="noopener">App privacy</a></nav></footer>
   <dialog id="editor" aria-labelledby="editor-title">
     <h3 id="editor-title">Edit month</h3>
     <canvas id="crop" width="648" height="540" role="img" aria-label="Photo crop preview"></canvas>

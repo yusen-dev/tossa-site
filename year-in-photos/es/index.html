@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob:; style-src 'self'; style-src-attr 'unsafe-hashes' 'sha256-3oFxofzq3N//6J8H86e9ul4WT2OkJrtonB66gn/TLJw='; script-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Crea un collage gratis con las 12 fotos de tu año | Tossa</title>
+  <meta name="description" content="Elige una foto de cada mes y crea tu resumen del año. Ajusta el encuadre y descarga un JPEG en formato 4:5 desde el navegador, sin registrarte ni subir fotos.">
+  <meta name="theme-color" content="#f6fbff">
+  <link rel="canonical" href="https://yusen-dev.github.io/tossa-site/year-in-photos/es/">
+  <link rel="alternate" hreflang="en" href="https://yusen-dev.github.io/tossa-site/year-in-photos/">
+  <link rel="alternate" hreflang="de" href="https://yusen-dev.github.io/tossa-site/year-in-photos/de/">
+  <link rel="alternate" hreflang="fr" href="https://yusen-dev.github.io/tossa-site/year-in-photos/fr/">
+  <link rel="alternate" hreflang="es" href="https://yusen-dev.github.io/tossa-site/year-in-photos/es/">
+  <link rel="alternate" hreflang="it" href="https://yusen-dev.github.io/tossa-site/year-in-photos/it/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://yusen-dev.github.io/tossa-site/year-in-photos/zh-hans/">
+  <link rel="alternate" hreflang="x-default" href="https://yusen-dev.github.io/tossa-site/year-in-photos/">
+  <link rel="icon" href="../../assets/tossa.png">
+  <link rel="stylesheet" href="../../tossa.css">
+  <link rel="stylesheet" href="../year.css">
+  <link rel="preload" href="../sample.webp" as="image">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yusen-dev.github.io/tossa-site/year-in-photos/es/">
+  <meta property="og:title" content="Tu año en 12 fotos">
+  <meta property="og:description" content="Elige una foto de cada mes y crea tu resumen del año. Ajusta el encuadre y descarga un JPEG en formato 4:5 desde el navegador, sin registrarte ni subir fotos.">
+  <meta property="og:image" content="https://yusen-dev.github.io/tossa-site/year-in-photos/preview.jpg">
+  <meta property="og:image:alt" content="Doce momentos del año, desde un lago nevado hasta una noria en verano.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Tu año en 12 fotos · Tossa",
+    "url": "https://yusen-dev.github.io/tossa-site/year-in-photos/es/",
+    "description": "Elige una foto de cada mes y crea tu resumen del año. Ajusta el encuadre y descarga un JPEG en formato 4:5 desde el navegador, sin registrarte ni subir fotos.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "JavaScript and HTML Canvas",
+    "image": "https://yusen-dev.github.io/tossa-site/year-in-photos/preview.jpg",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "inLanguage": "es"
+  }
+  </script>
+  <script type="application/json" id="year-copy">{"cover":"Un año en fotos","credit":"Hecho con Tossa","loading":"Abriendo fotos…","full":"Todos los meses llenos","more":"Añadir fotos","count":"{n} de 12 · Toca una foto para ajustar el encuadre, moverla o cambiarla","prompt":"Toca un mes para añadir una foto","filled":"Collage de {y} con {n} de 12 meses completos","sample":"Ejemplo con doce fotos mensuales","edit":"Editar","add":"Añadir","editMonth":"Editar la foto de {m}","addMonth":"Añadir una foto para {m}","jpegFail":"No se pudo crear el JPEG. Prueba con fotos más pequeñas o libera memoria.","readFail":"No se pudieron abrir {n}. Prueba con un JPEG o PNG de menos de 40 MB.","extra":"Todos los meses están llenos. Se omitieron {n} fotos adicionales.","horizontal":"Ajustar el encuadre horizontal","vertical":"Ajustar el encuadre vertical","shareFail":"Aquí no puedes compartir. Elige «Guardar JPEG»."}</script>
+  <script src="../../tossa.js" defer></script>
+  <script src="../year.js?i18n=1" defer></script>
+</head>
+<body>
+  <div class="wash" aria-hidden="true"></div>
+  <header class="rail top">
+    <a class="logo" href="../../es/" aria-label="Inicio de Tossa" target="_blank" rel="noopener"><img src="../../assets/tossa.png" width="44" height="44" alt="">Tossa</a>
+    <nav aria-label="Menú principal"><a href="../../try/" target="_blank" rel="noopener">Demo (EN)</a><a href="../../organize-iphone-photos/" target="_blank" rel="noopener">Guía de fotos (EN)</a><a class="nav-get" href="https://apps.apple.com/app/apple-store/id6845891905?pt=129442141&amp;ct=tossaYearInPhotos&amp;mt=8" target="_blank" rel="noopener">Ver la app <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <section class="rail studio" aria-label="Editor de collages">
+      <div class="start">
+        <p class="eyebrow">Collage de fotos gratis</p>
+        <h1>Tu año en<br><span>12 fotos</span></h1>
+        <p class="lead">Elige tu foto favorita de cada mes. Crea un resumen del año para guardar o compartir.</p>
+        <div class="choose">
+          <button type="button" class="primary" id="choose" disabled><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="4"></rect><path d="m3 16 5-5 4.5 4.5 3-3 5.5 5.5"></path><circle cx="15.5" cy="8.5" r="1.5"></circle></svg><span>Elegir fotos</span></button>
+          <input hidden type="file" id="picker" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,.jpg,.jpeg,.heic,.heif" multiple>
+          <button type="button" class="subtle" id="reset" hidden>Vaciar</button>
+        </div>
+        <p class="small private"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><rect x="3.5" y="8" width="13" height="10" rx="2"></rect><path d="M6 8V6a4 4 0 1 1 8 0v2m-4 4v2"></path></svg>Las fotos se quedan en esta pestaña. No se suben ni hace falta registrarse.</p>
+        <p class="notice" id="notice" role="status"></p>
+        <noscript>Activa JavaScript para crear el collage. Puedes leer los consejos de abajo sin activarlo.</noscript>
+      </div>
+      <figure>
+        <div id="sheet">
+          <canvas id="poster" width="1080" height="1350" role="img" aria-label="Collage de ejemplo con una foto por mes"></canvas>
+          <div id="months" role="group" aria-label="Elegir o editar una foto por mes"></div>
+        </div>
+        <figcaption id="caption" aria-live="polite">Fotos de ejemplo · Toca un mes para añadir tu foto</figcaption>
+      </figure>
+      <div class="settings" id="settings">
+        <div class="row">
+          <label class="year">Año <select id="year" aria-label="Año"></select></label>
+          <div class="colors" role="group" aria-label="Color del papel">
+            <button type="button" class="paper" aria-label="Blanco cálido" title="Blanco cálido" aria-pressed="true"></button>
+            <button type="button" class="night" aria-label="Azul noche" title="Azul noche" aria-pressed="false"></button>
+            <button type="button" class="ocean" aria-label="Azul cobalto" title="Azul cobalto" aria-pressed="false"></button>
+            <button type="button" class="rose" aria-label="Rosa claro" title="Rosa claro" aria-pressed="false"></button>
+          </div>
+        </div>
+        <div class="switches">
+          <label><input id="labels" type="checkbox" checked>Mostrar meses</label>
+          <label><input id="credit" type="checkbox" checked>Firma de Tossa</label>
+        </div>
+        <div class="exports">
+          <a class="primary" aria-disabled="true" id="download" target="_blank" rel="noopener">Guardar JPEG</a>
+          <button type="button" id="share" class="outline" hidden>Compartir</button>
+        </div>
+        <p class="small" id="spec">2160 × 2700 píxeles · 4:5 · Guarda el collage antes de salir de la página.</p>
+      </div>
+    </section>
+    <section class="app" aria-labelledby="organize">
+      <div class="rail inside">
+        <div>
+          <p class="eyebrow">Tossa · Organiza tus fotos en el iPhone</p>
+          <h2 id="organize">¿Qué foto eliges para julio?</h2>
+          <p>¿Tienes seis fotos del mismo instante? Compara los detalles en el iPhone con Tossa. Marca tu favorita y vuelve aquí para añadirla al collage.</p>
+          <p class="small">iOS 26 o posterior · EE. UU., UE, Reino Unido, Noruega y Suiza. Revisa tus fotos y elimina hasta 10 elementos al día gratis.</p>
+          <div class="offer" data-offer hidden><a href="../../lifetime/?from=guide&amp;lang=es" rel="nofollow noreferrer" target="_blank">Comprueba si quedan códigos de los 100 accesos gratis a Tossa Pro de por vida ↗</a><small>Solo para quienes nunca hayan comprado en Tossa. Hasta agotar los códigos.</small></div>
+        </div>
+        <div>
+          <a class="badge" href="https://apps.apple.com/app/apple-store/id6845891905?pt=129442141&amp;ct=tossaYearInPhotos&amp;mt=8" target="_blank" rel="noopener"><img src="../../es/app-store.svg" width="158" height="53" alt="Descargar Tossa en el App Store"></a>
+          <a class="arrow" href="../../try/" target="_blank" rel="noopener">Prueba con diez fotos de ejemplo (EN) ↗</a>
+        </div>
+      </div>
+    </section>
+    <section class="rail faq">
+      <h2>Cómo crear tu resumen del año</h2>
+      <details><summary>¿Cómo encuentro una foto de cada mes?</summary>
+        <p>Busca el mes y el año en Fotos en el iPhone, por ejemplo, «julio de 2026». Elige una imagen y toca el corazón. Repite el proceso con los demás meses. También puedes guardar tu selección en un álbum nuevo. <a href="../../organize-iphone-photos/" target="_blank" rel="noopener">Guía para organizar tus fotos en cinco minutos (EN)</a>.</p>
+      </details>
+      <details><summary>¿Cómo cambio el orden o el encuadre?</summary>
+        <p>Toca un mes para elegir una foto. Si eliges varias, se colocarán en los huecos libres en el orden que indique tu dispositivo, sin ordenarlas por fecha. Toca una foto para moverla, intercambiarla, ajustar el encuadre, sustituirla o quitarla. Los huecos vacíos se mantienen en el JPEG.</p>
+        <p>La mayoría de los navegadores admiten JPEG y PNG. Si no puedes abrir una foto HEIC, prueba con una copia en JPEG. Elige archivos de menos de 40 MB cada uno.</p>
+      </details>
+      <details><summary>¿Dónde se guardan mis fotos?</summary>
+        <p>El navegador crea el collage en tu dispositivo usando solo las fotos que elijas. No necesitas cuenta. El sitio no sube ni almacena tus imágenes. Los originales quedan intactos. Si recargas la página, se borra el collage del editor.</p>
+        <p>El JPEG se genera a partir de los píxeles, sin copiar nombres de archivo ni etiquetas GPS. Revisa lo que se ve antes de compartirlo. En dispositivos compatibles, toca «Compartir» para abrir el menú del sistema. En el iPhone puedes elegir «Guardar imagen».</p>
+      </details>
+      <details><summary>¿Quién hizo las fotos de ejemplo?</summary><p>Las fotos proceden de Unsplash. En el orden de los meses, son obra de <a rel="noreferrer" target="_blank" href="https://unsplash.com/photos/Ni4NgA64TFQ">Alberto Restifo</a>, <a rel="noreferrer" target="_blank" href="https://unsplash.com/photos/UWRqlJcDCXA">Carli Jean</a>, <a rel="noreferrer" target="_blank" href="https://unsplash.com/photos/YnfGtpt2gf4">Arvee Marie</a>, <a rel="noreferrer" target="_blank" href="https://unsplash.com/photos/agkblvPff5U">Linh Nguyen</a>, <a rel="noreferrer" target="_blank" href="https://unsplash.com/photos/SdSc4sWVMRU">Jeff Sheldon</a>, <a rel="noreferrer" target="_blank" href="https://unsplash.com/photos/FjjUVn_KHLU">Glen Carrie</a>, <a rel="noreferrer" target="_blank" href="https://unsplash.com/photos/TDahcrcPhhA">Ma. Alejandra</a>, <a rel="noreferrer" target="_blank" href="https://unsplash.com/photos/D62hQefhteg">Ilya</a>, <a rel="noreferrer" target="_blank" href="https://unsplash.com/photos/aViOQZzikVs">Luca Zanon</a>, <a rel="noreferrer" target="_blank" href="https://unsplash.com/photos/8wTPqxlnKM4">André Spieker</a>, <a rel="noreferrer" target="_blank" href="https://unsplash.com/photos/n7n-nkadHRM">Chris Brignola</a> y <a rel="noreferrer" target="_blank" href="https://unsplash.com/photos/jTeQavJjBDs">Jeff Sheldon</a>.</p></details>
+    </section>
+  </main>
+  <nav class="rail languages" aria-label="Idioma"><a lang="en" hreflang="en" href="../" target="_blank" rel="noopener">English</a> <a lang="de" hreflang="de" href="../de/" target="_blank" rel="noopener">Deutsch</a> <a lang="fr" hreflang="fr" href="../fr/" target="_blank" rel="noopener">Français</a> <span lang="es" aria-current="page">Español</span> <a lang="it" hreflang="it" href="../it/" target="_blank" rel="noopener">Italiano</a> <a lang="zh-Hans" hreflang="zh-Hans" href="../zh-hans/" target="_blank" rel="noopener">简体中文</a> </nav>
+  <footer class="rail"><span>© 2026 Tianyu Jiang</span><nav aria-label="Pie de página"><a href="../../es/" target="_blank" rel="noopener">Tossa</a><a href="../../support/" target="_blank" rel="noopener">Ayuda</a><a href="../../privacy/" target="_blank" rel="noopener">Privacidad</a></nav></footer>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <h3 id="editor-title">Editar mes</h3>
+    <canvas id="crop" width="648" height="540" role="img" aria-label="Vista previa del encuadre"></canvas>
+    <label id="frame">Encuadre <input id="pan" type="range" min="0" max="100" value="50"></label>
+    <label id="move">Mover o intercambiar con <select id="destination"></select></label>
+    <div class="edit-actions"><button id="replace" type="button">Cambiar foto</button><button id="remove" type="button">Quitar</button></div>
+    <div class="edit-actions"><button data-cancel type="button">Cancelar</button><button class="primary" id="apply" type="button">Listo</button></div>
+  </dialog>
+  <dialog id="clearing" aria-labelledby="question">
+    <h3 id="question">¿Vaciar el collage?</h3>
+    <p>Las fotos originales y los JPEG que hayas guardado permanecerán en tu dispositivo.</p>
+    <div class="edit-actions"><button data-cancel type="button">Cancelar</button><button class="primary" id="clear" type="button">Vaciar</button></div>
+  </dialog>
+</body>
+</html>

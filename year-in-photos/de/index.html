@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob:; style-src 'self'; style-src-attr 'unsafe-hashes' 'sha256-3oFxofzq3N//6J8H86e9ul4WT2OkJrtonB66gn/TLJw='; script-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Fotocollage für deinen Jahresrückblick – kostenlos mit Tossa</title>
+  <meta name="description" content="Ein Lieblingsfoto pro Monat. Gestalte deinen Jahresrückblick mit zwölf Bildern und speichere die Collage als JPEG im Format 4:5. Ohne Anmeldung oder Upload.">
+  <meta name="theme-color" content="#f6fbff">
+  <link rel="canonical" href="https://yusen-dev.github.io/tossa-site/year-in-photos/de/">
+  <link rel="alternate" hreflang="en" href="https://yusen-dev.github.io/tossa-site/year-in-photos/">
+  <link rel="alternate" hreflang="de" href="https://yusen-dev.github.io/tossa-site/year-in-photos/de/">
+  <link rel="alternate" hreflang="fr" href="https://yusen-dev.github.io/tossa-site/year-in-photos/fr/">
+  <link rel="alternate" hreflang="es" href="https://yusen-dev.github.io/tossa-site/year-in-photos/es/">
+  <link rel="alternate" hreflang="it" href="https://yusen-dev.github.io/tossa-site/year-in-photos/it/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://yusen-dev.github.io/tossa-site/year-in-photos/zh-hans/">
+  <link rel="alternate" hreflang="x-default" href="https://yusen-dev.github.io/tossa-site/year-in-photos/">
+  <link rel="icon" href="../../assets/tossa.png">
+  <link rel="stylesheet" href="../../tossa.css">
+  <link rel="stylesheet" href="../year.css">
+  <link rel="preload" href="../sample.webp" as="image">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yusen-dev.github.io/tossa-site/year-in-photos/de/">
+  <meta property="og:title" content="Dein Jahr in 12 Fotos">
+  <meta property="og:description" content="Ein Lieblingsfoto pro Monat. Gestalte deinen Jahresrückblick mit zwölf Bildern und speichere die Collage als JPEG im Format 4:5. Ohne Anmeldung oder Upload.">
+  <meta property="og:image" content="https://yusen-dev.github.io/tossa-site/year-in-photos/preview.jpg">
+  <meta property="og:image:alt" content="Zwölf Monate in Bildern, vom verschneiten See bis zum Riesenrad im Sommer.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Dein Jahr in 12 Fotos · Tossa",
+    "url": "https://yusen-dev.github.io/tossa-site/year-in-photos/de/",
+    "description": "Ein Lieblingsfoto pro Monat. Gestalte deinen Jahresrückblick mit zwölf Bildern und speichere die Collage als JPEG im Format 4:5. Ohne Anmeldung oder Upload.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "JavaScript and HTML Canvas",
+    "image": "https://yusen-dev.github.io/tossa-site/year-in-photos/preview.jpg",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "inLanguage": "de"
+  }
+  </script>
+  <script type="application/json" id="year-copy">{"cover":"Ein Jahr in Bildern","credit":"Mit Tossa erstellt","loading":"Fotos werden geöffnet…","full":"Alle Monate belegt","more":"Fotos ergänzen","count":"{n} von 12 · Bild antippen, um den Ausschnitt zu ändern, es zu verschieben oder zu ersetzen","prompt":"Tippe auf einen Monat, um ein Bild hinzuzufügen","filled":"Collage {y} mit {n} von 12 Monaten","sample":"Beispiellayout für zwölf Monatsfotos","edit":"Ändern","add":"Wählen","editMonth":"Foto für {m} bearbeiten","addMonth":"Foto für {m} hinzufügen","jpegFail":"JPEG konnte nicht erstellt werden. Versuche es mit kleineren Fotos oder gib Speicher frei.","readFail":"{n} Bilder konnten nicht geöffnet werden. Versuche JPEG oder PNG unter 40 MB.","extra":"Alle Monate belegt. Übersprungene Bilder ({n}).","horizontal":"Ausschnitt nach links oder rechts verschieben","vertical":"Ausschnitt nach oben oder unten verschieben","shareFail":"Teilen ist hier nicht verfügbar. Wähle „JPEG speichern“."}</script>
+  <script src="../../tossa.js" defer></script>
+  <script src="../year.js?i18n=1" defer></script>
+</head>
+<body>
+  <div class="wash" aria-hidden="true"></div>
+  <header class="rail top">
+    <a class="logo" href="../../de/" aria-label="Tossa-Startseite" target="_blank" rel="noopener"><img src="../../assets/tossa.png" width="44" height="44" alt="">Tossa</a>
+    <nav aria-label="Hauptmenü"><a href="../../try/" target="_blank" rel="noopener">Demo (EN)</a><a href="../../organize-iphone-photos/" target="_blank" rel="noopener">Fototipps (EN)</a><a class="nav-get" href="https://apps.apple.com/app/apple-store/id6845891905?pt=129442141&amp;ct=tossaYearInPhotos&amp;mt=8" target="_blank" rel="noopener">Zur App <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <section class="rail studio" aria-label="Collage erstellen">
+      <div class="start">
+        <p class="eyebrow">Kostenlose Fotocollage</p>
+        <h1>Dein Jahr in<br><span>12 Fotos</span></h1>
+        <p class="lead">Wähle für jeden Monat ein Lieblingsbild. Speichere deinen Jahresrückblick oder teile ihn mit Freunden.</p>
+        <div class="choose">
+          <button type="button" class="primary" id="choose" disabled><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="4"></rect><path d="m3 16 5-5 4.5 4.5 3-3 5.5 5.5"></path><circle cx="15.5" cy="8.5" r="1.5"></circle></svg><span>Fotos wählen</span></button>
+          <input hidden type="file" id="picker" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,.jpg,.jpeg,.heic,.heif" multiple>
+          <button type="button" class="subtle" id="reset" hidden>Alles leeren</button>
+        </div>
+        <p class="small private"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><rect x="3.5" y="8" width="13" height="10" rx="2"></rect><path d="M6 8V6a4 4 0 1 1 8 0v2m-4 4v2"></path></svg>Die Fotos bleiben in diesem Tab. Kein Upload, keine Anmeldung.</p>
+        <p class="notice" id="notice" role="status"></p>
+        <noscript>Aktiviere JavaScript für die Collage. Die Fototipps unten kannst du auch ohne JavaScript lesen.</noscript>
+      </div>
+      <figure>
+        <div id="sheet">
+          <canvas id="poster" width="1080" height="1350" role="img" aria-label="Beispielcollage mit einem Bild je Monat"></canvas>
+          <div id="months" role="group" aria-label="Monatsfoto wählen oder bearbeiten"></div>
+        </div>
+        <figcaption id="caption" aria-live="polite">Beispielbilder · Tippe auf einen Monat, um dein Foto einzufügen</figcaption>
+      </figure>
+      <div class="settings" id="settings">
+        <div class="row">
+          <label class="year">Jahr <select id="year" aria-label="Jahr"></select></label>
+          <div class="colors" role="group" aria-label="Papierfarbe">
+            <button type="button" class="paper" aria-label="Warmweiß" title="Warmweiß" aria-pressed="true"></button>
+            <button type="button" class="night" aria-label="Mitternacht" title="Mitternacht" aria-pressed="false"></button>
+            <button type="button" class="ocean" aria-label="Kobaltblau" title="Kobaltblau" aria-pressed="false"></button>
+            <button type="button" class="rose" aria-label="Rosé" title="Rosé" aria-pressed="false"></button>
+          </div>
+        </div>
+        <div class="switches">
+          <label><input id="labels" type="checkbox" checked>Monatsnamen</label>
+          <label><input id="credit" type="checkbox" checked>Tossa nennen</label>
+        </div>
+        <div class="exports">
+          <a class="primary" aria-disabled="true" id="download" target="_blank" rel="noopener">JPEG speichern</a>
+          <button type="button" id="share" class="outline" hidden>Teilen</button>
+        </div>
+        <p class="small" id="spec">2160 × 2700 Pixel · 4:5 · Vor dem Verlassen der Seite speichern.</p>
+      </div>
+    </section>
+    <section class="app" aria-labelledby="organize">
+      <div class="rail inside">
+        <div>
+          <p class="eyebrow">Tossa · Fotos auf dem iPhone sortieren</p>
+          <h2 id="organize">Welches Bild passt zum Juli?</h2>
+          <p>Sechs Fotos vom selben Augenblick? Vergleiche die Details auf deinem iPhone mit Tossa. Markiere deinen Favoriten und füge ihn hier in deine Collage ein.</p>
+          <p class="small">Ab iOS 26 · USA, EU, Vereinigtes Königreich, Norwegen und Schweiz. Kostenlos sichten und bis zu 10 Fotos oder Videos pro Tag löschen.</p>
+          <div class="offer" data-offer hidden><a href="../../lifetime/?from=guide&amp;lang=de" rel="nofollow noreferrer" target="_blank">Prüfen, ob noch einer von 100 Gratiscodes für Tossa Pro auf Lebenszeit verfügbar ist ↗</a><small>Nur ohne frühere Käufe in Tossa und solange der Vorrat reicht.</small></div>
+        </div>
+        <div>
+          <a class="badge" href="https://apps.apple.com/app/apple-store/id6845891905?pt=129442141&amp;ct=tossaYearInPhotos&amp;mt=8" target="_blank" rel="noopener"><img src="../../de/app-store.svg" width="158" height="53" alt="Tossa im App Store laden"></a>
+          <a class="arrow" href="../../try/" target="_blank" rel="noopener">Mit zehn Beispielfotos testen (EN) ↗</a>
+        </div>
+      </div>
+    </section>
+    <section class="rail faq">
+      <h2>Dein Fotojahresrückblick</h2>
+      <details><summary>Wie finde ich ein Bild für jeden Monat?</summary>
+        <p>Suche in der App „Fotos“ auf deinem iPhone nach Monat und Jahr, etwa „Juli 2026“. Wähle ein Bild aus und tippe auf das Herz. Mach das für jeden Monat. Du kannst deine Auswahl auch in einem neuen Album sammeln. <a href="../../organize-iphone-photos/" target="_blank" rel="noopener">In fünf Minuten Fotos sortieren (EN)</a>.</p>
+      </details>
+      <details><summary>Wie ändere ich Reihenfolge und Bildausschnitt?</summary>
+        <p>Tippe auf einen Monat, um ein einzelnes Bild auszuwählen. Mehrere Bilder füllen die freien Plätze in der Reihenfolge, die dein Gerät liefert. Eine Sortierung nach Datum erfolgt nicht. Tippe auf ein Bild, um es zu verschieben, zu tauschen, neu zuzuschneiden, zu ersetzen oder zu entfernen. Freie Plätze bleiben im JPEG leer.</p>
+        <p>Die meisten Browser unterstützen JPEG und PNG. Lässt sich ein HEIC-Bild nicht öffnen, probiere eine JPEG-Kopie. Jedes Bild muss kleiner als 40 MB sein.</p>
+      </details>
+      <details><summary>Was passiert mit meinen Fotos?</summary>
+        <p>Dein Browser erstellt die Collage auf deinem Gerät und verwendet nur die ausgewählten Bilder. Du brauchst kein Konto. Deine Bilder werden weder hochgeladen noch auf der Website gespeichert. Die Originale bleiben unverändert. Wenn du die Seite neu lädst, wird die Collage geleert.</p>
+        <p>Das neue JPEG entsteht aus Bildpunkten. Ursprüngliche Dateinamen und GPS-Daten werden nicht übernommen. Prüfe vor dem Teilen, was zu sehen ist. Auf unterstützten Geräten öffnet „Teilen“ das Systemmenü. Auf dem iPhone kannst du dort das Bild sichern.</p>
+      </details>
+      <details><summary>Wer hat die Beispielfotos gemacht?</summary><p>Die Fotos stammen von Unsplash. In der Reihenfolge der Monate fotografiert von <a rel="noreferrer" target="_blank" href="https://unsplash.com/photos/Ni4NgA64TFQ">Alberto Restifo</a>, <a rel="noreferrer" target="_blank" href="https://unsplash.com/photos/UWRqlJcDCXA">Carli Jean</a>, <a rel="noreferrer" target="_blank" href="https://unsplash.com/photos/YnfGtpt2gf4">Arvee Marie</a>, <a rel="noreferrer" target="_blank" href="https://unsplash.com/photos/agkblvPff5U">Linh Nguyen</a>, <a rel="noreferrer" target="_blank" href="https://unsplash.com/photos/SdSc4sWVMRU">Jeff Sheldon</a>, <a rel="noreferrer" target="_blank" href="https://unsplash.com/photos/FjjUVn_KHLU">Glen Carrie</a>, <a rel="noreferrer" target="_blank" href="https://unsplash.com/photos/TDahcrcPhhA">Ma. Alejandra</a>, <a rel="noreferrer" target="_blank" href="https://unsplash.com/photos/D62hQefhteg">Ilya</a>, <a rel="noreferrer" target="_blank" href="https://unsplash.com/photos/aViOQZzikVs">Luca Zanon</a>, <a rel="noreferrer" target="_blank" href="https://unsplash.com/photos/8wTPqxlnKM4">André Spieker</a>, <a rel="noreferrer" target="_blank" href="https://unsplash.com/photos/n7n-nkadHRM">Chris Brignola</a> und <a rel="noreferrer" target="_blank" href="https://unsplash.com/photos/jTeQavJjBDs">Jeff Sheldon</a>.</p></details>
+    </section>
+  </main>
+  <nav class="rail languages" aria-label="Sprache"><a lang="en" hreflang="en" href="../" target="_blank" rel="noopener">English</a> <span lang="de" aria-current="page">Deutsch</span> <a lang="fr" hreflang="fr" href="../fr/" target="_blank" rel="noopener">Français</a> <a lang="es" hreflang="es" href="../es/" target="_blank" rel="noopener">Español</a> <a lang="it" hreflang="it" href="../it/" target="_blank" rel="noopener">Italiano</a> <a lang="zh-Hans" hreflang="zh-Hans" href="../zh-hans/" target="_blank" rel="noopener">简体中文</a> </nav>
+  <footer class="rail"><span>© 2026 Tianyu Jiang</span><nav aria-label="Fußzeile"><a href="../../de/" target="_blank" rel="noopener">Tossa</a><a href="../../support/" target="_blank" rel="noopener">Hilfe</a><a href="../../privacy/" target="_blank" rel="noopener">Datenschutz</a></nav></footer>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <h3 id="editor-title">Monat bearbeiten</h3>
+    <canvas id="crop" width="648" height="540" role="img" aria-label="Vorschau des Bildausschnitts"></canvas>
+    <label id="frame">Bildausschnitt <input id="pan" type="range" min="0" max="100" value="50"></label>
+    <label id="move">Verschieben oder tauschen mit <select id="destination"></select></label>
+    <div class="edit-actions"><button id="replace" type="button">Bild ersetzen</button><button id="remove" type="button">Entfernen</button></div>
+    <div class="edit-actions"><button data-cancel type="button">Abbrechen</button><button class="primary" id="apply" type="button">Fertig</button></div>
+  </dialog>
+  <dialog id="clearing" aria-labelledby="question">
+    <h3 id="question">Collage leeren?</h3>
+    <p>Die Originale und bereits gespeicherte JPEGs bleiben auf deinem Gerät.</p>
+    <div class="edit-actions"><button data-cancel type="button">Abbrechen</button><button class="primary" id="clear" type="button">Alles leeren</button></div>
+  </dialog>
+</body>
+</html>

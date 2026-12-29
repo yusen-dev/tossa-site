@@ -2,7 +2,37 @@
   'use strict'
 
   const $ = id => document.getElementById(id)
-  const names = 'January February March April May June July August September October November December'.split(' ')
+  const language = document.documentElement.lang || 'en'
+  const text = $('year-copy') ? JSON.parse($('year-copy').textContent) : {
+    "cover": "A year in photos",
+    "credit": "Made with Tossa",
+    "loading": "Opening photos…",
+    "full": "All months filled",
+    "more": "Add photos",
+    "count": "{n} of 12 · Tap a photo to reframe, move or replace it",
+    "prompt": "Tap any month to add a picture",
+    "filled": "{y} collage with {n} of 12 months filled",
+    "sample": "Example layout for twelve monthly photos",
+    "edit": "Edit",
+    "add": "Add",
+    "editMonth": "Edit photo for {m}",
+    "addMonth": "Add photo for {m}",
+    "jpegFail": "Couldn’t prepare the JPEG. Try smaller pictures or free some device memory.",
+    "readFail": "Couldn’t open {n}. Try a JPEG or PNG under 40 MB.",
+    "extra": "All months filled. Skipped {n} extra.",
+    "horizontal": "Reframe left to right",
+    "vertical": "Reframe top to bottom",
+    "shareFail": "Sharing isn’t available here. Use Save JPEG instead."
+  }
+  const chooseLabel = $('choose').querySelector('span').textContent
+  const exampleLabel = $('caption').textContent
+  const months = Array.from({ length: 12 }, (_, i) => new Date(2020, i, 1))
+  const monthText = length => {
+    const formatter = new Intl.DateTimeFormat(language, { month: length })
+    return months.map(date => formatter.format(date))
+  }
+  const names = monthText('long')
+  const short = monthText('short').map(name => name.replace(/\.$/, '').toLocaleUpperCase(language))
   const shots = Array(12).fill(null)
   const count = () => shots.filter(Boolean).length
   const picker = $('picker')
@@ -45,18 +75,18 @@
   function updateControls() {
     const total = count()
     $('choose').disabled = busy || total === 12
-    $('choose').querySelector('span').textContent = busy ? 'Opening photos…' : total === 12 ? 'All months filled' : total ? 'Add photos' : 'Choose photos'
+    $('choose').querySelector('span').textContent = busy ? text.loading : total === 12 ? text.full : total ? text.more : chooseLabel
     $('reset').hidden = total === 0
     $('reset').disabled = busy
     $('caption').textContent = total
-      ? total + ' of 12 · Tap a photo to reframe, move or replace it'
-      : sample.naturalWidth ? 'Example photos · Tap any month to add yours' : 'Tap any month to add a picture'
-    poster.setAttribute('aria-label', total ? $('year').value + ' collage with ' + total + ' of 12 months filled' : 'Example layout for twelve monthly photos')
+      ? text.count.replace('{n}', total)
+      : sample.naturalWidth ? exampleLabel : text.prompt
+    poster.setAttribute('aria-label', total ? text.filled.replace('{y}', $('year').value).replace('{n}', total) : text.sample)
     monthButtons.forEach((button, i) => {
-      const action = shots[i] ? 'Edit' : 'Add'
+      const action = shots[i] ? text.edit : text.add
       button.disabled = busy
       button.dataset.action = action
-      button.setAttribute('aria-label', action + ' photo for ' + names[i])
+      button.setAttribute('aria-label', (shots[i] ? text.editMonth : text.addMonth).replace('{m}', names[i]))
     })
   }
 
@@ -86,7 +116,7 @@
     ctx.fillText($('year').value, 73, 230)
     ctx.textAlign = 'right'
     ctx.font = 'italic 92px Georgia, "Times New Roman", serif'
-    ctx.fillText('A year in photos', 2076, 219)
+    ctx.fillText(text.cover, 2076, 219, 1340)
 
     for (let i = 0; i < 12; i++) {
       const col = i % 3
@@ -117,18 +147,21 @@
       ctx.textAlign = 'left'
       ctx.fillStyle = image || showSample ? '#fff' : ink
       ctx.font = '700 47px "DM Sans", Arial, sans-serif'
-      ctx.fillText(names[i].slice(0, 3).toUpperCase(), x + 29, y + 503)
+      ctx.fillText(short[i], x + 29, y + 503)
     }
     ctx.fillStyle = ink
     ctx.textAlign = 'left'
     ctx.font = '700 42px "DM Sans", Arial, sans-serif'
-    ctx.fillText('JAN   —   DEC', 84, 2629)
+    const range = short[0] + '   —   ' + short[11]
+    ctx.fillText(range, 84, 2629)
+    const start = 124 + ctx.measureText(range).width
+    ctx.font = '700 44px "DM Sans", Arial, sans-serif'
     const credit = $('credit').checked
-    ctx.fillRect(389, 2612, credit ? 1268 : 1687, 3)
+    const end = credit ? 2036 - ctx.measureText(text.credit).width : 2076
+    ctx.fillRect(start, 2612, end - start, 3)
     if (credit) {
       ctx.textAlign = 'right'
-      ctx.font = '700 44px "DM Sans", Arial, sans-serif'
-      ctx.fillText('Made with Tossa', 2076, 2629)
+      ctx.fillText(text.credit, 2076, 2629)
     }
   }
 
@@ -155,7 +188,7 @@
   function makeJPEG(current) {
     const page = document.createElement('canvas')
     const failed = () => {
-      if (current === revision) tell('Couldn’t prepare the JPEG. Try smaller pictures or free some device memory.', true)
+      if (current === revision) tell(text.jpegFail, true)
     }
     try {
       page.width = 2160
@@ -255,8 +288,8 @@
       busy = false
       picking = null
       const warnings = []
-      if (errors) warnings.push('Couldn’t open ' + errors + '. Try a JPEG or PNG under 40 MB.')
-      if (extra) warnings.push('All months filled. Skipped ' + extra + ' extra.')
+      if (errors) warnings.push(text.readFail.replace('{n}', errors))
+      if (extra) warnings.push(text.extra.replace('{n}', extra))
       tell(warnings.join(' '), warnings.length > 0)
       refresh()
     }
@@ -275,7 +308,7 @@
     $('destination').value = String(index)
     $('pan').value = String(shot.focus * 100)
     $('frame').hidden = Math.abs(shot.image.width / shot.image.height - 1.2) < 0.003
-    $('pan').setAttribute('aria-label', shot.image.width / shot.image.height > 1.2 ? 'Reframe left to right' : 'Reframe top to bottom')
+    $('pan').setAttribute('aria-label', shot.image.width / shot.image.height > 1.2 ? text.horizontal : text.vertical)
     cropPreview()
     editor.showModal()
   }
@@ -322,12 +355,12 @@
     try {
       await navigator.share({ files: [output.file] })
     } catch (error) {
-      if (error.name !== 'AbortError') tell('Sharing isn’t available here. Use Save JPEG instead.', true)
+      if (error.name !== 'AbortError') tell(text.shareFail, true)
     }
   })
 
   sample.onload = () => { if (!count()) refresh() }
-  sample.src = 'sample.webp'
+  sample.src = document.querySelector('link[rel="preload"][as="image"]').href
   refresh()
   if (document.fonts) document.fonts.ready.then(refresh)
 })()

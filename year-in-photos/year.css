@@ -86,3 +86,30 @@ dialog #crop{max-height:40dvh;object-fit:contain;border-radius:10px}
  .private{font-size:11px}.switches label{font-size:14px}.switches{gap:8px 14px}
  .edit-actions button{font-size:14px}#move{font-size:14px}
 }
+
+.choose{flex-wrap:wrap}
+.exports .primary,.exports .outline{padding-inline:14px}
+.studio>div,.studio .primary{min-width:0}
+#months button::before{padding-inline:8px}
+:lang(zh-Hans) .start h1{letter-spacing:-.04em;line-height:1.16}
+:lang(fr) .start h1,:lang(it) .start h1{font-size:clamp(41px,5.65vw,75px)}
+@media(max-width:740px){
+  :lang(fr) .start h1,:lang(it) .start h1{font-size:clamp(37px,10.7vw,60px)}
+  .choose{row-gap:7px}
+  figure{align-self:center}
+}
+@media(min-width:741px) and (max-width:900px){
+  :lang(zh-Hans) .start h1{font-size:5.8vw}
+  .choose .primary{padding-inline:14px;font-size:15px}
+  .choose{gap:8px}
+}
+@media(max-width:410px){
+  .exports .primary,.exports .outline{font-size:15px;padding-inline:10px}
+  .top nav a:not(.nav-get){display:none}
+  #months button::before{font-size:12px;padding-inline:6px}
+  .choose .primary{padding-inline:15px}
+  .choose{column-gap:12px}
+}
+@media(max-width:365px){
+  :lang(zh-Hans) .start h1{font-size:41px}
+}
