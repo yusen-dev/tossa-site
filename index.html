@@ -3,22 +3,104 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tossa</title>
-  <meta name="description" content="Tossa: clear out your camera roll a few photos at a time.">
-  <link rel="stylesheet" href="style.css">
+  <title>Tossa • Photo Organizer for iPhone | Compare Similar Photos</title>
+  <meta name="description" content="Clean up your iPhone camera roll a few photos at a time. Compare similar shots, filter screenshots and check every deletion. Free to start, no ads or account.">
+  <meta name="apple-itunes-app" content="app-id=6845891905">
+  <meta name="theme-color" content="#f4f9ff">
+  <link rel="canonical" href="https://yusen-dev.github.io/tossa-site/">
+  <link rel="icon" href="assets/tossa.png">
+  <link rel="apple-touch-icon" href="assets/tossa.png">
+  <link rel="sitemap" type="application/xml" href="sitemap.xml">
+  <link rel="preload" href="assets/DMSans-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="tossa.css">
+  <meta property="og:title" content="Tossa • A photo organizer for iPhone">
+  <meta property="og:description" content="Four shots, one keeper. Compare similar photos on your iPhone and make the final call before deleting.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yusen-dev.github.io/tossa-site/">
+  <meta property="og:image" content="https://yusen-dev.github.io/tossa-site/assets/tossa-photo-organizer.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tossa shows four similar Ferris wheel photos side by side on an iPhone.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@theyusen_">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"MobileApplication",
+    "name":"Tossa",
+    "alternateName":"Tossa: Photo & Video Cleaner",
+    "applicationCategory":"MultimediaApplication",
+    "applicationSubCategory":"Photo organizer",
+    "operatingSystem":"iOS 26.0 or later",
+    "url":"https://yusen-dev.github.io/tossa-site/",
+    "image":"https://yusen-dev.github.io/tossa-site/assets/tossa.png",
+    "screenshot":"https://yusen-dev.github.io/tossa-site/assets/similar.webp",
+    "downloadUrl":"https://apps.apple.com/app/id6845891905",
+    "description":"An iPhone photo organizer for comparing similar shots, reviewing screenshots and sorting photos by month or place. Unlimited review and up to 10 free deletions daily. Optional in-app purchases.",
+    "author":{"@type":"Person","name":"Tianyu Jiang"},
+    "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+    "inLanguage":["en","de","es","fr","it","zh-Hans"]
+  }
+  </script>
+  <script src="tossa.js" defer></script>
 </head>
 <body>
-<main>
-  <header>
-    <h1>Tossa</h1>
-    <p class="meta">Clear out your camera roll a few photos at a time. Swipe up to toss, sideways to keep, and check everything once more before it goes.</p>
+<div class="wash" aria-hidden="true"></div>
+  <header class="rail top">
+    <a class="logo" href="./" aria-label="Tossa home"><img src="assets/tossa.png" width="44" height="44" alt="">Tossa</a>
+    <nav aria-label="Main"><a href="organize-iphone-photos/">Photo guide</a><a href="support/">Support</a><a class="nav-get" href="https://apps.apple.com/app/apple-store/id6845891905?pt=129442141&amp;ct=tossaWebOrganizer&amp;mt=8">Get Tossa <span aria-hidden="true">↗</span></a></nav>
   </header>
-
-  <p>Tossa runs entirely on your iPhone. No account, no ads, nothing uploaded.</p>
-
-  <footer>
-    <a href="privacy/">Privacy Policy</a><a href="support/">Support</a>
-  </footer>
-</main>
+  <main id="main">
+    <section class="hero rail">
+      <div class="pitch">
+        <p class="eyebrow">Photo organizer for iPhone</p>
+        <h1>Four shots.<br><span>One keeper.</span></h1>
+        <p class="lead">Tossa groups similar photos on your iPhone. Zoom in, pick your favorite and check the extras one last time before you delete.</p>
+        <div class="actions">
+          <a class="badge" href="https://apps.apple.com/app/apple-store/id6845891905?pt=129442141&amp;ct=tossaWebOrganizer&amp;mt=8"><img src="assets/app-store.svg" width="158" height="53" alt="Download on the App Store"></a>
+          <a href="assets/tossa-similar-photos.mp4" class="watch" id="watch"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10.5" stroke="currentColor" stroke-width="1.65"/><path d="M10 7.8 16.8 12 10 16.2Z" fill="currentColor"/></svg>Watch 15s demo</a>
+        </div>
+        <p class="small">iOS 26+ <span>·</span> No ads or sign-up <span>·</span> 10 free deletions a day</p>
+        <div class="offer" data-offer hidden><a href="https://tossa-photos-1229.tianyujiang9.workers.dev/?from=site" rel="nofollow noreferrer">Check availability for 100 free Pro Lifetime codes <span aria-hidden="true">→</span></a><small>For people who have never purchased in Tossa. While supplies last.</small></div>
+      </div>
+      <div class="showcase">
+        <img src="assets/bridge.webp" width="400" height="482" class="print bridge" alt="">
+        <img src="assets/wheel.webp" width="450" height="500" class="print wheel" alt="">
+        <img class="phone" src="assets/similar.webp" fetchpriority="high" width="660" height="1434" alt="The Similar tab in Tossa groups four Ferris wheel shots and suggests one to keep.">
+      </div>
+    </section>
+    <section class="rail explore" aria-labelledby="tour">
+      <div class="screen"><img loading="lazy" class="phone" id="screen" width="660" height="1434" src="assets/months.webp" alt="The Months tab with a photo cover for each month."></div>
+      <div class="steps">
+        <p class="eyebrow">Inside Tossa</p>
+        <h2 id="tour">Start with one small pile.</h2>
+        <div class="features">
+          <div data-image="months" data-alt="The Months tab with a photo cover for each month."><h3>Revisit a trip</h3><p>Start on a day you remember and swipe across the month. Or find that beach again on the map in Places.</p></div>
+          <div data-image="filters" data-alt="The filter menu in Shuffle with Screenshots, Videos and My Albums."><h3>Clear out old screenshots</h3><p>Filter by media type or album. Double-tap a long screenshot to check the text before letting it go.</p></div>
+          <div data-image="shuffle" data-alt="A stack of sample photos from different days in Shuffle."><h3>Shuffle through ten photos</h3><p>Open a small group from different days. Save a favorite, add a photo to an album or move on.</p></div>
+          <div data-image="final-check" data-alt="Final Check shows two marked photos and a Keep All button."><h3>Take one last look</h3><p>Swipe up to mark a photo. Tap it in Final Check to keep it. iOS asks for confirmation before anything goes to Recently Deleted.</p></div>
+        </div>
+      </div>
+    </section>
+    <div class="reading"><section class="rail">
+      <div><p class="eyebrow">A five-minute routine</p><h2>Too many photos?<br>Pick a day.</h2></div>
+      <div><p>Start in Apple Photos with duplicates, then compare different takes of a favorite moment. Here’s how to do both, and what to check if you use iCloud Photos.</p><a class="arrow" href="organize-iphone-photos/">How to organize iPhone photos <span aria-hidden="true">→</span></a></div>
+    </section></div>
+    <section class="rail faq" aria-labelledby="questions">
+      <h2 id="questions">Before you start</h2>
+      <details><summary>Is Tossa free?</summary><p>Yes. Review as many photos and videos as you like and delete up to 10 a day. Free Shuffle groups hold 10 or 15 items. Pro adds unlimited daily deletions and groups of 20 or 30. Choose a monthly or yearly subscription, or pay once for lifetime access.</p></details>
+      <details><summary>Can I keep my photos private?</summary><p>Tossa compares photos on your iPhone. You can grant access to selected photos, and Tossa never uploads them to us. Apple Maps handles location lookups. Read the <a href="privacy/">app privacy policy</a>.</p></details>
+      <details><summary>What counts as a similar photo?</summary><p>Tossa looks for shots taken close together with similar visual details. Two slightly different expressions can be worth comparing even when the files are different. You can keep either, both or neither.</p></details>
+      <details><summary>Will deleting a photo affect my other devices?</summary><p>Yes, if you use iCloud Photos. Deletions sync to other devices using the same library. Apple Photos normally keeps deleted items in Recently Deleted for 30 days. <a href="support/">Read the support guide</a>.</p></details>
+      <details id="availability"><summary>Where can I download Tossa?</summary><p>Tossa requires an iPhone with iOS 26 or newer. It’s available in the US, the UK, the European Union, Norway and Switzerland. The app supports English, German, French, Spanish, Italian and Simplified Chinese.</p></details>
+      <div class="end"><a class="logo" href="./"><img src="assets/tossa.png" width="48" height="48" alt="">Tossa</a><a class="badge" href="https://apps.apple.com/app/apple-store/id6845891905?pt=129442141&amp;ct=tossaWebOrganizer&amp;mt=8"><img width="148" height="50" src="assets/app-store.svg" alt="Download on the App Store"></a></div>
+    </section>
+  </main>
+  <footer class="rail"><span>© 2026 Tianyu Jiang</span><nav aria-label="Footer"><a href="organize-iphone-photos/">Guide</a><a href="support/">Support</a><a href="privacy/">Privacy</a></nav></footer>
+  <dialog id="demo" aria-label="Tossa on iPhone">
+    <div><strong>Tossa in 15 seconds</strong><button type="button" aria-label="Close demo">×</button></div>
+    <video preload="none" muted playsinline controls width="1080" height="1140" poster="assets/demo.webp" aria-label="A silent demo of comparing four similar photos and changing a selection in Final Check" src="assets/tossa-similar-photos.mp4"></video>
+    <p>iOS Simulator with sample photos. Swipe up to mark a shot, then tap it in Final Check to keep it.</p>
+  </dialog>
 </body>
 </html>
