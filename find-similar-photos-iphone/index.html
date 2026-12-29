@@ -8,6 +8,13 @@
   <meta name="apple-itunes-app" content="app-id=6845891905">
   <meta name="theme-color" content="#f4f9ff">
   <link rel="canonical" href="https://yusen-dev.github.io/tossa-site/find-similar-photos-iphone/">
+  <link rel="alternate" hreflang="en" href="https://yusen-dev.github.io/tossa-site/find-similar-photos-iphone/">
+  <link rel="alternate" hreflang="de" href="https://yusen-dev.github.io/tossa-site/find-similar-photos-iphone/de/">
+  <link rel="alternate" hreflang="fr" href="https://yusen-dev.github.io/tossa-site/find-similar-photos-iphone/fr/">
+  <link rel="alternate" hreflang="es" href="https://yusen-dev.github.io/tossa-site/find-similar-photos-iphone/es/">
+  <link rel="alternate" hreflang="it" href="https://yusen-dev.github.io/tossa-site/find-similar-photos-iphone/it/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://yusen-dev.github.io/tossa-site/find-similar-photos-iphone/zh-hans/">
+  <link rel="alternate" hreflang="x-default" href="https://yusen-dev.github.io/tossa-site/find-similar-photos-iphone/">
   <link rel="icon" href="../assets/tossa.png">
   <link rel="stylesheet" href="../tossa.css">
   <meta property="og:type" content="article">
@@ -21,6 +28,7 @@
   {
     "@context":"https://schema.org",
     "@type":"Article",
+    "inLanguage":"en",
     "headline":"How to find similar photos on iPhone",
     "image":"https://yusen-dev.github.io/tossa-site/find-similar-photos-iphone/compare.jpg",
     "mainEntityOfPage":"https://yusen-dev.github.io/tossa-site/find-similar-photos-iphone/",
@@ -41,10 +49,13 @@
     .prose details p{font-size:17px;padding-right:8px}
     .prose details{border-color:#d2dbea}
     @media(max-width:560px){.prose .cases{grid-template-columns:1fr;gap:7px}.cases a{padding:12px 15px}.prose figure.pair{gap:9px}}
+    .prose .cases a{min-height:46px;line-height:1.35;text-wrap:pretty}
+    .prose .cases a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+    :lang(zh-Hans) .prose h1{max-width:14em}
   </style>
   <script src="../tossa.js" defer></script>
 </head>
-<body>
+<body class="photo-guide">
   <div class="wash guide-wash" aria-hidden="true"></div>
   <header class="rail top">
     <a class="logo" href="../"><img src="../assets/tossa.png" width="44" height="44" alt="">Tossa</a>
@@ -72,7 +83,7 @@
         <figcaption>Which would you print? The wider view leaves room around the reflection. The closer one puts the ridge first. These are two crops of <a href="https://unsplash.com/photos/Ni4NgA64TFQ">one photograph by Alberto Restifo</a>.</figcaption>
       </figure>
       <p>Heart the pictures you want to find again. If one works for a portrait and another shows where you were, keep both. Putting one in an album still leaves it tied to the original in your library.</p>
-      <p>For repeated takes across many days, open <strong>Similar</strong> in <a href="../">Tossa, a photo organizer for iPhone</a>. It groups visually similar photos taken close together. Tap a thumbnail, pinch to check the details, and swipe up to mark an extra. The Best star is a suggestion. Tap a marked shot in Final Check to keep it.</p>
+      <p>For repeated takes across many days, open <strong>Similar</strong> in <a href="../">Tossa, a photo organizer for iPhone</a>. It groups visually similar photos taken close together. Tap a thumbnail, pinch to check the details, and swipe up to mark an extra. The Best star is a <a href="../#best">suggestion</a>. Tap a marked shot in Final Check to keep it.</p>
       <details>
         <summary>Why did Tossa skip some pictures?</summary>
         <p>The comparison looks for nearby shots taken within minutes of one another. Pictures taken a week apart may never be compared. The scan uses local thumbnails, so it can skip a picture if no thumbnail is available on the phone. With limited photo access it only sees your selection. Screenshots and videos have their own filters in Shuffle.</p>
@@ -93,6 +104,7 @@
       <div class="offer" data-offer hidden><a href="../lifetime/?from=guide" rel="nofollow noreferrer">Check availability for 100 free Pro Lifetime codes →</a><small>For people who have never purchased in Tossa. While supplies last.</small></div>
     </aside>
   </main>
+  <nav class="rail languages" aria-label="Language"><span aria-current="page" lang="en">English</span> <a lang="de" hreflang="de" href="./de/">Deutsch</a> <a lang="fr" hreflang="fr" href="./fr/">Français</a> <a lang="es" hreflang="es" href="./es/">Español</a> <a lang="it" hreflang="it" href="./it/">Italiano</a> <a lang="zh-Hans" hreflang="zh-Hans" href="./zh-hans/">简体中文</a></nav>
   <footer class="rail"><span>© 2026 Tianyu Jiang</span><nav aria-label="Footer"><a href="../">Tossa</a><a href="../support/">Support</a><a href="../privacy/">Privacy</a></nav></footer>
 </body>
 </html>
