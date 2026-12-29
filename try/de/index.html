@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tossa testen · Zehn Beispielfotos auf dem iPhone sortieren</title>
+  <meta name="description" content="Probiere den Foto-Organizer Tossa im Browser aus. Wische durch zehn Fotos, nimm eine Auswahl zurück und prüfe sie vor dem Löschen. Ohne Anmeldung oder Fotozugriff.">
+  <meta name="apple-itunes-app" content="app-id=6845891905">
+  <meta name="theme-color" content="#f4f9ff">
+  <link rel="canonical" href="https://yusen-dev.github.io/tossa-site/try/de/">
+  <link rel="alternate" hreflang="en" href="https://yusen-dev.github.io/tossa-site/try/">
+  <link rel="alternate" hreflang="de" href="https://yusen-dev.github.io/tossa-site/try/de/">
+  <link rel="alternate" hreflang="fr" href="https://yusen-dev.github.io/tossa-site/try/fr/">
+  <link rel="alternate" hreflang="es" href="https://yusen-dev.github.io/tossa-site/try/es/">
+  <link rel="alternate" hreflang="it" href="https://yusen-dev.github.io/tossa-site/try/it/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://yusen-dev.github.io/tossa-site/try/zh-hans/">
+  <link rel="alternate" hreflang="x-default" href="https://yusen-dev.github.io/tossa-site/try/">
+  <link rel="icon" href="../../assets/tossa.png">
+  <link rel="stylesheet" href="../../tossa.css">
+  <link rel="stylesheet" href="../try.css?locale=1">
+  <meta property="og:title" content="Zehn Fotos. Welche behältst du?">
+  <meta property="og:description" content="Probiere den Foto-Organizer Tossa im Browser aus. Wische durch zehn Fotos, nimm eine Auswahl zurück und prüfe sie vor dem Löschen. Ohne Anmeldung oder Fotozugriff.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yusen-dev.github.io/tossa-site/try/de/">
+  <meta property="og:image" content="https://yusen-dev.github.io/tossa-site/try/preview.jpg">
+  <meta property="og:image:alt" content="Einige Beispielfotos aus der Tossa-Demo">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/json" id="review-copy">{"marked":"{n} markiert","selection":"{n} markiert · {k} behalten","keepPhoto":"Foto behalten – {photo}","selected":"Markiert","keptAll":"Alle zehn behalten.","markAll":"Alle zehn markiert.","kept":"{k} von 10 behalten.","saveOne":"Bei der letzten Kontrolle hast du ein Foto gerettet.","saveMany":"Bei der letzten Kontrolle hast du {n} Fotos gerettet.","markOne":"Ein Foto wurde zum Löschen markiert.","markMany":"{n} Fotos wurden zum Löschen markiert.","nice":"Manchmal lohnt sich jedes Bild.","descriptions":["Weißes Riesenrad vor blauem Himmel","Engerer Ausschnitt des Riesenrads","Golden Gate Bridge bei Sonnenuntergang","Kaffeetasse und Zeitung","Frische Himbeeren in einer weißen Schale","Ruhender Tiger mit ausgestreckter Pfote","Bergspiegelung im ruhigen blauen See","Anderer Ausschnitt von See und Bergen","Wanderer auf einer Sanddüne","Wellen am Sandstrand"],"back":"Zurück"}</script>
+  <script src="../try.js?locale=1" defer></script>
+</head>
+<body>
+  <div class="wash" aria-hidden="true"></div>
+  <header class="rail top">
+    <a class="logo" href="../../de/"><img src="../../assets/tossa.png" width="44" height="44" alt="">Tossa</a>
+    <nav aria-label="Hauptmenü"><a href="../../de/">Überblick</a><a href="../../support/">Hilfe</a><a class="nav-get" href="https://apps.apple.com/app/apple-store/id6845891905?pt=129442141&amp;ct=tossaWebDemo&amp;mt=8">Zur App <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main class="rail lab">
+    <div class="intro">
+      <p class="eyebrow">Interaktive Demo <span>·</span> Nur Beispielfotos</p>
+      <h1>Zehn Fotos.<br><span>Was bleibt?</span></h1>
+      <p class="lead">Wische nach links, um ein Foto zu behalten. Wische nach oben, um es zum Löschen zu markieren. Am Ende prüfst du deine Auswahl.</p>
+      <p class="safe">Die Demo kann deine Fotos weder sehen noch löschen.</p>
+      <p class="keys"><kbd>←</kbd> Behalten <kbd>↑</kbd> Markieren <kbd>→</kbd> Zurück <kbd>Z</kbd> Widerrufen</p>
+    </div>
+    <section id="player" class="player" aria-label="Fotos sortieren" tabindex="0">
+      <noscript><p>Aktiviere JavaScript für die Demo oder <a href="../../assets/tossa-similar-photos.mp4">sieh dir das 15-Sekunden-Video an</a>.</p></noscript>
+      <div id="review" hidden>
+        <div class="bar">
+          <button id="back" aria-label="Vorheriges Foto" type="button" disabled><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"></path></svg></button>
+          <p id="position" aria-live="polite" aria-atomic="true">1 / 10</p>
+          <button class="reset" type="button">Neustart</button>
+        </div>
+        <div class="film" id="film" aria-hidden="true"></div>
+        <div id="photo" aria-label="Wische auf dem Bild oder nutze die Tasten darunter">
+          <img width="860" height="920" id="current" src="../pictures/1.webp" alt="Weißes Riesenrad vor blauem Himmel" draggable="false" fetchpriority="high">
+          <span id="hint" hidden></span>
+        </div>
+        <div class="tools">
+          <button type="button" id="next"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Behalten</button>
+          <button type="button" id="mark"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3m-9 0 1 15h10l1-15M10 10v7m4-7v7"></path></svg>Markieren</button>
+          <button type="button" id="undo" disabled><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h12a6 6 0 0 1 0 12h-2M9 3 3 9l6 6"></path></svg>Widerrufen</button>
+        </div>
+        <button type="button" id="check" disabled>0 markiert</button>
+      </div>
+      <div id="confirm" hidden>
+        <h2 id="check-title" tabindex="-1">Letzte Kontrolle</h2>
+        <p>Tippe auf ein markiertes Foto, um es zu behalten.</p>
+        <div id="grid"></div>
+        <p class="tiny" id="selection" aria-live="polite"></p>
+        <div class="tools"><button id="return" type="button">Zurück</button><button type="button" id="finish">Demo beenden</button></div>
+      </div>
+      <div id="summary" hidden>
+        <div id="kept" aria-hidden="true"></div>
+        <h2 id="result" tabindex="-1"></h2>
+        <p id="outcome"></p>
+        <p class="tiny">Alle zehn Beispiele bleiben erhalten. Auf dem iPhone bittet iOS um Bestätigung, bevor es die Auswahl nach „Zuletzt gelöscht“ verschiebt.</p>
+        <a class="get" href="https://apps.apple.com/app/apple-store/id6845891905?pt=129442141&amp;ct=tossaWebDemo&amp;mt=8">Tossa auf dem iPhone testen ↗</a>
+        <button type="button" class="reset">Noch einmal</button>
+      </div>
+    </section>
+    <div class="after">
+      <p>Mit Tossa sortierst du Fotos auf dem iPhone. Sichte beliebig viele Aufnahmen und lösche täglich bis zu 10 Fotos oder Videos kostenlos.</p>
+      <div class="actions">
+        <a class="badge" href="https://apps.apple.com/app/apple-store/id6845891905?pt=129442141&amp;ct=tossaWebDemo&amp;mt=8"><img src="../../de/app-store.svg" width="150" height="50" alt="Tossa im App Store laden"></a>
+        <a class="arrow" href="../../de/">Alle Funktionen →</a>
+      </div>
+      <p class="small">Ab iOS 26 · USA, EU, Vereinigtes Königreich, Norwegen und Schweiz</p>
+      <div class="offer" id="offer" hidden><a href="../../lifetime/?from=site&amp;lang=de" rel="nofollow noreferrer">Verfügbarkeit der 100 Gratiscodes für Tossa Pro auf Lebenszeit prüfen →</a><small>Nur ohne frühere Käufe in Tossa und solange der Vorrat reicht.</small></div>
+    </div>
+  </main>
+  <div class="rail about-demo">
+    <details>
+      <summary>So funktioniert die Demo</summary>
+      <p>Die Webdemo zeigt die Wischgesten von Tossa mit zehn ausgewählten Aufnahmen. Manche zeigen verschiedene Ausschnitte desselben Fotos. Die Bildanalyse der iPhone-App läuft hier nicht. Deine Auswahl bleibt in diesem Tab und geht beim Neuladen verloren.</p>
+      <p>Beispielfotos von Unsplash, aufgenommen von <a href="https://unsplash.com/photos/D62hQefhteg">Ilya</a>, <a href="https://unsplash.com/photos/n7n-nkadHRM">Chris Brignola</a>, <a href="https://unsplash.com/photos/UWRqlJcDCXA">Carli Jean</a>, <a href="https://unsplash.com/photos/FjjUVn_KHLU">Glen Carrie</a>, <a href="https://unsplash.com/photos/OM7CvKnhjfs">Paula Borowska</a>, <a href="https://unsplash.com/photos/Ni4NgA64TFQ">Alberto Restifo</a>, <a href="https://unsplash.com/photos/aViOQZzikVs">Luca Zanon</a> und <a href="https://unsplash.com/photos/vigsqYux_-8">Sarah Bürvenich</a>.</p>
+    </details>
+  </div>
+  <nav class="rail languages" aria-label="Sprache"><a lang="en" hreflang="en" href="../">English</a> <span lang="de" aria-current="page">Deutsch</span> <a lang="fr" hreflang="fr" href="../fr/">Français</a> <a lang="es" hreflang="es" href="../es/">Español</a> <a lang="it" hreflang="it" href="../it/">Italiano</a> <a lang="zh-Hans" hreflang="zh-Hans" href="../zh-hans/">简体中文</a> </nav>
+  <footer class="rail"><span>© 2026 Tianyu Jiang</span><nav aria-label="Fußzeile"><a href="../../organize-iphone-photos/">Anleitung (EN)</a><a href="../../support/">Hilfe</a><a href="../../privacy/">Datenschutz</a></nav></footer>
+</body>
+</html>

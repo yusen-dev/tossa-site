@@ -1,6 +1,16 @@
 (() => {
   const $ = id => document.getElementById(id)
-  const descriptions = [
+  const copy = $('review-copy') ? JSON.parse($('review-copy').textContent) : {
+    marked: '{n} marked', selection: '{n} marked · {k} to keep',
+    keepPhoto: 'Keep · {photo}', selected: 'Marked', back: 'Back',
+    keptAll: 'You kept all ten.', markAll: 'You marked all ten.', kept: 'You kept {k} of 10.',
+    saveOne: 'You saved 1 photo in Final Check.', saveMany: 'You saved {n} photos in Final Check.',
+    markOne: '1 photo was marked for removal.', markMany: '{n} photos were marked for removal.',
+    nice: 'Every photo can be a keeper.'
+  }
+  const format = (key, n, k = 0) => copy[key].replace('{n}', n).replace('{k}', k)
+  const gestures = { next: $('next').textContent.trim(), mark: $('mark').textContent.trim(), back: copy.back }
+  const descriptions = copy.descriptions || [
     'White Ferris wheel under a clear blue sky', 'Closer crop of the Ferris wheel',
     'Golden Gate Bridge at sunset', 'A cup of coffee and a newspaper',
     'Fresh raspberries in a white bowl', 'A resting tiger with a paw outstretched',
@@ -8,7 +18,8 @@
     'Hikers climbing a sand dune', 'Waves meeting a sandy beach'
   ]
   const all = descriptions.map((_, i) => i)
-  const src = n => 'pictures/' + (n + 1) + '.webp'
+  const folder = $('current').getAttribute('src').replace(/1\.webp$/, '')
+  const src = n => folder + (n + 1) + '.webp'
   const player = $('player')
   const photo = $('photo')
   const current = $('current')
@@ -38,7 +49,7 @@
     $('back').disabled = index === 0
     $('undo').disabled = marks.length === 0
     $('check').disabled = marks.length === 0
-    $('check').textContent = marks.length ? 'Final Check · ' + marks.length + ' marked' : '0 marked'
+    $('check').textContent = (marks.length ? $('check-title').textContent + ' · ' : '') + format('marked', marks.length)
     $('film').replaceChildren(...all.map(n => {
       const line = document.createElement('i')
       line.className = n === id ? 'active' : marks.some(m => m.id === n) ? 'marked' : n < id ? 'seen' : ''
@@ -98,7 +109,7 @@
 
   function updateSelection() {
     const count = marks.length - retained.size
-    $('selection').textContent = count + ' marked · ' + (all.length - count) + ' to keep'
+    $('selection').textContent = format('selection', count, all.length - count)
   }
 
   function check() {
@@ -106,11 +117,11 @@
     $('grid').replaceChildren(...marks.map(({ id }) => {
       const b = document.createElement('button')
       b.type = 'button'
-      b.setAttribute('aria-label', 'Keep ' + descriptions[id].toLowerCase())
+      b.setAttribute('aria-label', copy.keepPhoto.replace('{photo}', descriptions[id]))
       const tag = document.createElement('span')
       function update() {
         b.setAttribute('aria-pressed', String(retained.has(id)))
-        tag.textContent = retained.has(id) ? '✓ Keep' : 'Marked'
+        tag.textContent = retained.has(id) ? '✓ ' + gestures.next : copy.selected
       }
       update()
       b.append(makePhoto(id), tag)
@@ -133,10 +144,10 @@
     const kept = all.filter(id => !removed.has(id))
     $('kept').replaceChildren(...kept.slice(0, 3).map(makePhoto))
     $('kept').hidden = !kept.length
-    $('result').textContent = kept.length === 10 ? 'You kept all ten.' : kept.length === 0 ? 'You marked all ten.' : 'You kept ' + kept.length + ' of 10.'
+    $('result').textContent = kept.length === all.length ? copy.keptAll : kept.length === 0 ? copy.markAll : format('kept', 0, kept.length)
     $('outcome').textContent = retained.size
-      ? 'You saved ' + retained.size + (retained.size === 1 ? ' photo' : ' photos') + ' in Final Check.'
-      : removed.size ? removed.size + (removed.size === 1 ? ' photo was' : ' photos were') + ' marked for removal.' : 'Every photo can be a keeper.'
+      ? format(retained.size === 1 ? 'saveOne' : 'saveMany', retained.size)
+      : removed.size ? format(removed.size === 1 ? 'markOne' : 'markMany', removed.size) : copy.nice
     show('summary', 'result')
   }
 
@@ -181,7 +192,7 @@
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y
     const action = intent(dx,dy)
     $('hint').hidden = !action
-    if (action) $('hint').textContent = {next:'Keep',mark:'Mark',back:'Back'}[action]
+    if (action) $('hint').textContent = gestures[action]
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       current.style.transform = 'translate(' + dx * .53 + 'px,' + Math.min(15,dy * .55) + 'px)'
     }

@@ -75,3 +75,25 @@ kbd:not(:first-child){margin-left:12px}
 @media(max-width:350px){
  .tools button{padding-inline:3px;font-size:13px}.tools svg{width:17px}
 }
+
+.after .actions{flex-wrap:wrap}
+.player .tools button{padding-inline:6px}
+html:not(:lang(en)) .tools button{gap:4px;font-size:14px}
+html:not(:lang(en)) #grid span{font-size:11px;padding:5px 6px;max-width:calc(100% - 8px);left:4px}
+html:not(:lang(en)) .keys{line-height:2.5}
+@media(min-width:761px){
+ :lang(es) .intro h1{font-size:clamp(47px,5.7vw,69px)}
+}
+@media(max-width:410px),(min-width:761px) and (max-width:960px){
+ html:not(:lang(en)) .tools button{padding:9px 2px;font-size:13px}
+ html:not(:lang(en)) .tools svg{display:none}
+ html:not(:lang(en)) #grid span{font-size:10px;max-width:calc(100% - 4px);left:2px;padding:4px 3px}
+}
+@media(max-width:410px){
+ .top nav a:first-child{display:none}
+ .after .actions{gap:12px}
+}
+@media(max-width:365px){
+ html:not(:lang(en)) .tools button{font-size:12px}
+ :lang(es) .intro h1 span{display:block}
+}

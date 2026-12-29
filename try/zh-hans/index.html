@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>在线体验 Tossa · 用十张示例照片试试 iPhone 相册整理</title>
+  <meta name="description" content="在浏览器里用十张示例照片试试滑动挑片、撤销和最后确认。无需下载或注册，也不访问你的相册。">
+  <meta name="apple-itunes-app" content="app-id=6845891905">
+  <meta name="theme-color" content="#f4f9ff">
+  <link rel="canonical" href="https://yusen-dev.github.io/tossa-site/try/zh-hans/">
+  <link rel="alternate" hreflang="en" href="https://yusen-dev.github.io/tossa-site/try/">
+  <link rel="alternate" hreflang="de" href="https://yusen-dev.github.io/tossa-site/try/de/">
+  <link rel="alternate" hreflang="fr" href="https://yusen-dev.github.io/tossa-site/try/fr/">
+  <link rel="alternate" hreflang="es" href="https://yusen-dev.github.io/tossa-site/try/es/">
+  <link rel="alternate" hreflang="it" href="https://yusen-dev.github.io/tossa-site/try/it/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://yusen-dev.github.io/tossa-site/try/zh-hans/">
+  <link rel="alternate" hreflang="x-default" href="https://yusen-dev.github.io/tossa-site/try/">
+  <link rel="icon" href="../../assets/tossa.png">
+  <link rel="stylesheet" href="../../tossa.css">
+  <link rel="stylesheet" href="../try.css?locale=1">
+  <meta property="og:title" content="十张照片，你会留下哪几张？">
+  <meta property="og:description" content="在浏览器里用十张示例照片试试滑动挑片、撤销和最后确认。无需下载或注册，也不访问你的相册。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yusen-dev.github.io/tossa-site/try/zh-hans/">
+  <meta property="og:image" content="https://yusen-dev.github.io/tossa-site/try/preview.jpg">
+  <meta property="og:image:alt" content="Tossa 照片整理体验中的几张示例照片">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/json" id="review-copy">{"marked":"已标记 {n} 张","selection":"已标记 {n} 张 · 保留 {k} 张","keepPhoto":"保留「{photo}」","selected":"已标记","keptAll":"十张都留下了。","markAll":"十张都标记了。","kept":"保留了 {k}/10 张。","saveOne":"你在最后确认时保留了 1 张。","saveMany":"你在最后确认时保留了 {n} 张。","markOne":"1 张已标记为删除。","markMany":"{n} 张已标记为删除。","nice":"喜欢的照片都可以留下。","descriptions":["蓝天下的白色摩天轮","同一座摩天轮的近景","夕阳下的金门大桥","一杯咖啡和一张报纸","白碗里的新鲜覆盆子","伸出一只前爪休息的老虎","山峰倒映在平静的蓝色湖面上","雪山与湖泊的另一种裁切","徒步者爬上沙丘","海浪涌向沙滩"],"back":"返回"}</script>
+  <script src="../try.js?locale=1" defer></script>
+</head>
+<body>
+  <div class="wash" aria-hidden="true"></div>
+  <header class="rail top">
+    <a class="logo" href="../../zh-hans/"><img src="../../assets/tossa.png" width="44" height="44" alt="">Tossa</a>
+    <nav aria-label="主导航"><a href="../../zh-hans/">功能介绍</a><a href="../../support/">支持</a><a class="nav-get" href="https://apps.apple.com/app/apple-store/id6845891905?pt=129442141&amp;ct=tossaWebDemo&amp;mt=8">下载 Tossa <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main class="rail lab">
+    <div class="intro">
+      <p class="eyebrow">互动体验 <span>·</span> 仅用示例照片</p>
+      <h1>十张照片，<br><span>留下哪几张？</span></h1>
+      <p class="lead">左滑保留，上滑标记想删除的照片。最后还能再检查一次。</p>
+      <p class="safe">这个演示无法查看或删除你的照片。</p>
+      <p class="keys"><kbd>←</kbd> 保留 <kbd>↑</kbd> 标记 <kbd>→</kbd> 返回 <kbd>Z</kbd> 撤销</p>
+    </div>
+    <section id="player" class="player" aria-label="体验挑片" tabindex="0">
+      <noscript><p>开启 JavaScript 后就能体验。也可以先 <a href="../../assets/tossa-similar-photos.mp4">看 15 秒演示</a>。</p></noscript>
+      <div id="review" hidden>
+        <div class="bar">
+          <button id="back" aria-label="上一张" type="button" disabled><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"></path></svg></button>
+          <p id="position" aria-live="polite" aria-atomic="true">1 / 10</p>
+          <button class="reset" type="button">重新开始</button>
+        </div>
+        <div class="film" id="film" aria-hidden="true"></div>
+        <div id="photo" aria-label="滑动示例照片或使用下方的按钮">
+          <img width="860" height="920" id="current" src="../pictures/1.webp" alt="蓝天下的白色摩天轮" draggable="false" fetchpriority="high">
+          <span id="hint" hidden></span>
+        </div>
+        <div class="tools">
+          <button type="button" id="next"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>保留</button>
+          <button type="button" id="mark"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3m-9 0 1 15h10l1-15M10 10v7m4-7v7"></path></svg>标记</button>
+          <button type="button" id="undo" disabled><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h12a6 6 0 0 1 0 12h-2M9 3 3 9l6 6"></path></svg>撤销</button>
+        </div>
+        <button type="button" id="check" disabled>已标记 0 张</button>
+      </div>
+      <div id="confirm" hidden>
+        <h2 id="check-title" tabindex="-1">最后确认</h2>
+        <p>点一下已标记的照片就能保留。</p>
+        <div id="grid"></div>
+        <p class="tiny" id="selection" aria-live="polite"></p>
+        <div class="tools"><button id="return" type="button">返回挑片</button><button type="button" id="finish">完成体验</button></div>
+      </div>
+      <div id="summary" hidden>
+        <div id="kept" aria-hidden="true"></div>
+        <h2 id="result" tabindex="-1"></h2>
+        <p id="outcome"></p>
+        <p class="tiny">示例照片都完好无损。使用 iPhone 版时，iOS 会在把所选项目移入「最近删除」前请你确认。</p>
+        <a class="get" href="https://apps.apple.com/app/apple-store/id6845891905?pt=129442141&amp;ct=tossaWebDemo&amp;mt=8">在 iPhone 上试试 Tossa ↗</a>
+        <button type="button" class="reset">再来一次</button>
+      </div>
+    </section>
+    <div class="after">
+      <p>Tossa 是一款 iPhone 照片整理工具。浏览不限次数，每天可免费删除最多 10 项。</p>
+      <div class="actions">
+        <a class="badge" href="https://apps.apple.com/app/apple-store/id6845891905?pt=129442141&amp;ct=tossaWebDemo&amp;mt=8"><img src="../../zh-hans/app-store.svg" width="150" height="50" alt="在 App Store 下载 Tossa"></a>
+        <a class="arrow" href="../../zh-hans/">查看所有功能 →</a>
+      </div>
+      <p class="small">iOS 26 及以上 · 美国、欧盟、英国、挪威和瑞士</p>
+      <div class="offer" id="offer" hidden><a href="../../lifetime/?from=site&amp;lang=zh" rel="nofollow noreferrer">免费领取 Pro 终身版，查看剩余名额（共 100 份） →</a><small>仅限从未在 Tossa 内购过的用户，领完即止。</small></div>
+    </div>
+  </main>
+  <div class="rail about-demo">
+    <details>
+      <summary>这个演示是怎么做的？</summary>
+      <p>这是 Tossa 挑片手势的简化网页演示。十张示例照片里有些是同一张照片的不同裁切。网页不会运行 iPhone 版的图像分析。选择仅保留在当前标签页，刷新即清空。</p>
+      <p>照片来自 Unsplash，摄影师为 <a href="https://unsplash.com/photos/D62hQefhteg">Ilya</a>、<a href="https://unsplash.com/photos/n7n-nkadHRM">Chris Brignola</a>、<a href="https://unsplash.com/photos/UWRqlJcDCXA">Carli Jean</a>、<a href="https://unsplash.com/photos/FjjUVn_KHLU">Glen Carrie</a>、<a href="https://unsplash.com/photos/OM7CvKnhjfs">Paula Borowska</a>、<a href="https://unsplash.com/photos/Ni4NgA64TFQ">Alberto Restifo</a>、<a href="https://unsplash.com/photos/aViOQZzikVs">Luca Zanon</a> 和 <a href="https://unsplash.com/photos/vigsqYux_-8">Sarah Bürvenich</a>。</p>
+    </details>
+  </div>
+  <nav class="rail languages" aria-label="语言"><a lang="en" hreflang="en" href="../">English</a> <a lang="de" hreflang="de" href="../de/">Deutsch</a> <a lang="fr" hreflang="fr" href="../fr/">Français</a> <a lang="es" hreflang="es" href="../es/">Español</a> <a lang="it" hreflang="it" href="../it/">Italiano</a> <span lang="zh-Hans" aria-current="page">简体中文</span> </nav>
+  <footer class="rail"><span>© 2026 Tianyu Jiang</span><nav aria-label="页脚"><a href="../../organize-iphone-photos/">整理指南 (EN)</a><a href="../../support/">支持</a><a href="../../privacy/">隐私</a></nav></footer>
+</body>
+</html>
