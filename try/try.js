@@ -205,12 +205,5 @@
   })
   photo.addEventListener('lostpointercapture', settle)
   photo.addEventListener('pointercancel', settle)
-  function checkOffer() {
-    const now = Date.now()
-    $('offer').hidden = now < Date.parse('2026-12-29T06:05:00Z') || now >= Date.parse('2026-12-30T04:45:00Z')
-  }
-  checkOffer()
-  window.addEventListener('pageshow', checkOffer)
-  document.addEventListener('visibilitychange', checkOffer)
   reset(false)
 })()

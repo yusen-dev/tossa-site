@@ -19,9 +19,19 @@ img,video{display:block;max-width:100%;height:auto}
 .logo:hover{text-decoration:none}
 .logo img{border-radius:23%;box-shadow:0 4px 12px #168ef52f}
 nav{gap:34px;font-size:15px;font-weight:560}
-.nav-get{color:white;background:var(--ink);padding:11px 18px;border-radius:40px}
+.nav-get{display:inline-flex;align-items:center;justify-content:center;min-width:68px;min-height:44px;color:white;background:var(--ink);padding:11px 18px;border-radius:40px}
 .nav-get span{margin-left:3px}
 .nav-get:hover{background:var(--blue);text-decoration:none}
+.top .show-qr{display:none}
+@media(min-width:960px){
+ .top .show-qr{display:inline-flex;align-items:center;gap:8px;font:inherit;color:var(--ink);background:transparent;border:0;padding:10px 0;min-height:44px;white-space:nowrap}
+ .top .show-qr svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+ .top .show-qr:hover{color:var(--blue)}
+}
+dialog.store-qr{width:min(92vw,340px);padding:18px;background:white;box-shadow:0 18px 70px #0c1b392e}
+.store-qr img{margin:auto}
+.store-qr button{background:#eff4fb;font:500 23px system-ui}
+.store-qr p{text-align:center;font-size:15px;margin:5px 10px 12px}
 .hero,.explore,.reading section{display:grid;grid-template-columns:1.06fr .94fr;align-items:center;gap:3%}
 .hero{padding:46px 0 95px}
 .eyebrow{font-size:15px;font-weight:660;letter-spacing:.004em;color:#2546bb}
