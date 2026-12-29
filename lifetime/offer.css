@@ -45,3 +45,9 @@ footer a{color:inherit}
 }
 #received p,#message{overflow-wrap:anywhere}
 @media(max-width:350px){header span{max-width:130px;text-align:right}header a{gap:7px}.panel{padding:21px 17px}h1{font-size:30px}}
+
+#language{font:inherit;font-size:14px;font-weight:550;padding:8px 11px;color:var(--ink);border:1px solid #46579933;background:#ffffffcf;border-radius:13px;max-width:45%}
+html:not(:lang(en)) h1{font-size:clamp(29px,7.2vw,40px);line-height:1.13;letter-spacing:-.035em}
+html:lang(zh) h1{line-height:1.27;letter-spacing:-.035em}
+html:lang(zh) .deck,html:lang(zh) p{line-height:1.65}
+@media(max-width:370px){html:not(:lang(en)) h1{font-size:26px}}
