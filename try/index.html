@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Try Tossa • A photo organizer demo with ten sample shots</title>
+  <meta name="description" content="Try a quick camera roll cleanup in your browser. Swipe through ten sample photos, undo a choice and review marked shots. No photo access, sign-up or download needed.">
+  <meta name="apple-itunes-app" content="app-id=6845891905">
+  <meta name="theme-color" content="#f4f9ff">
+  <link rel="canonical" href="https://yusen-dev.github.io/tossa-site/try/">
+  <link rel="icon" href="../assets/tossa.png">
+  <link rel="stylesheet" href="../tossa.css">
+  <link rel="stylesheet" href="try.css">
+  <meta property="og:title" content="Ten photos. What stays?">
+  <meta property="og:description" content="Try Tossa’s photo organizer with sample photos. This browser demo never touches your own camera roll.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yusen-dev.github.io/tossa-site/try/">
+  <meta property="og:image" content="https://yusen-dev.github.io/tossa-site/try/preview.jpg">
+  <meta property="og:image:alt" content="A few sample shots from the Tossa photo organizer demo.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="try.js" defer></script>
+</head>
+<body>
+  <div class="wash" aria-hidden="true"></div>
+  <header class="rail top">
+    <a class="logo" href="../"><img src="../assets/tossa.png" width="44" height="44" alt="">Tossa</a>
+    <nav aria-label="Main"><a href="../">Overview</a><a href="../support/">Support</a><a class="nav-get" href="https://apps.apple.com/app/apple-store/id6845891905?pt=129442141&amp;ct=tossaWebDemo&amp;mt=8">Get Tossa <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main class="rail lab">
+    <div class="intro">
+      <p class="eyebrow">Interactive demo <span>·</span> Sample photos only</p>
+      <h1>Ten photos.<br><span>What stays?</span></h1>
+      <p class="lead">Swipe left to keep a photo. Swipe up to mark it for removal. You’ll get a final look at your choices.</p>
+      <p class="safe">This demo can’t see or delete your photos.</p>
+      <p class="keys"><kbd>←</kbd> Keep <kbd>↑</kbd> Mark <kbd>→</kbd> Back <kbd>Z</kbd> Undo</p>
+    </div>
+    <section id="player" class="player" aria-label="Try a photo review" tabindex="0">
+      <noscript><p>Enable JavaScript to try the interactive demo, or <a href="../">watch the 15-second walkthrough</a>.</p></noscript>
+      <div id="review" hidden>
+        <div class="bar">
+          <button id="back" aria-label="Previous photo" type="button" disabled><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <p id="position" aria-live="polite" aria-atomic="true">1 / 10</p>
+          <button class="reset" type="button">Restart</button>
+        </div>
+        <div class="film" id="film" aria-hidden="true"></div>
+        <div id="photo" aria-label="Swipe the sample photo or use the controls below">
+          <img width="860" height="920" id="current" src="pictures/1.webp" alt="Ferris wheel against the blue sky" draggable="false" fetchpriority="high">
+          <span id="hint" hidden></span>
+        </div>
+        <div class="tools">
+          <button type="button" id="next"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Keep</button>
+          <button type="button" id="mark"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3m-9 0 1 15h10l1-15M10 10v7m4-7v7"/></svg>Mark</button>
+          <button type="button" id="undo" disabled><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h12a6 6 0 0 1 0 12h-2M9 3 3 9l6 6"/></svg>Undo</button>
+        </div>
+        <button type="button" id="check" disabled>0 marked</button>
+      </div>
+      <div id="confirm" hidden>
+        <h2 id="check-title" tabindex="-1">Final Check</h2>
+        <p>Tap a marked photo to keep it.</p>
+        <div id="grid"></div>
+        <p class="tiny" id="selection" aria-live="polite"></p>
+        <div class="tools"><button id="return" type="button">Go back</button><button type="button" id="finish">Finish demo</button></div>
+      </div>
+      <div id="summary" hidden>
+        <div id="kept" aria-hidden="true"></div>
+        <h2 id="result" tabindex="-1"></h2>
+        <p id="outcome"></p>
+        <p class="tiny">All ten samples are untouched. On iPhone, iOS asks you to confirm before moving selected photos to Recently Deleted.</p>
+        <a class="get" href="https://apps.apple.com/app/apple-store/id6845891905?pt=129442141&amp;ct=tossaWebDemo&amp;mt=8">Try Tossa on iPhone ↗</a>
+        <button type="button" class="reset">Try again</button>
+      </div>
+    </section>
+    <div class="after">
+      <p>Tossa is a photo organizer for iPhone. Review without limits and delete up to 10 items a day for free.</p>
+      <div class="actions">
+        <a class="badge" href="https://apps.apple.com/app/apple-store/id6845891905?pt=129442141&amp;ct=tossaWebDemo&amp;mt=8"><img src="../assets/app-store.svg" width="150" height="50" alt="Download on the App Store"></a>
+        <a class="arrow" href="../">See all features →</a>
+      </div>
+      <p class="small">iOS 26+ · US, EU, UK, Norway and Switzerland</p>
+      <div class="offer" id="offer" hidden><a href="../lifetime/?from=site" rel="nofollow noreferrer">Check availability for 100 free Pro Lifetime codes →</a><small>For people who have never purchased in Tossa. While supplies last.</small></div>
+    </div>
+  </main>
+  <div class="rail about-demo">
+    <details>
+      <summary>How this sample works</summary>
+      <p>This is a simplified web demo of the review gestures in Tossa. It uses ten preselected images, including different crops of the same photograph. It doesn’t run the iPhone app’s image analysis. Your choices stay in this tab and disappear when you reload.</p>
+      <p>Sample photos from Unsplash by <a href="https://unsplash.com/photos/D62hQefhteg">Ilya</a>, <a href="https://unsplash.com/photos/n7n-nkadHRM">Chris Brignola</a>, <a href="https://unsplash.com/photos/UWRqlJcDCXA">Carli Jean</a>, <a href="https://unsplash.com/photos/FjjUVn_KHLU">Glen Carrie</a>, <a href="https://unsplash.com/photos/OM7CvKnhjfs">Paula Borowska</a>, <a href="https://unsplash.com/photos/Ni4NgA64TFQ">Alberto Restifo</a>, <a href="https://unsplash.com/photos/aViOQZzikVs">Luca Zanon</a> and <a href="https://unsplash.com/photos/vigsqYux_-8">Sarah Bürvenich</a>.</p>
+    </details>
+  </div>
+  <footer class="rail"><span>© 2026 Tianyu Jiang</span><nav aria-label="Footer"><a href="../organize-iphone-photos/">Guide</a><a href="../support/">Support</a><a href="../privacy/">Privacy</a></nav></footer>
+</body>
+</html>
