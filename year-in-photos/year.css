@@ -50,6 +50,11 @@ input[type=checkbox]{width:18px;height:18px}
 .exports .primary:hover{background:var(--blue)}
 .exports #download[aria-disabled=true]{background:#dce5f1}
 #spec{margin-top:9px;font-size:13px}
+#template-copy{display:inline-flex;align-items:center;text-align:start;gap:7px;min-height:44px;color:var(--blue);font-size:14px;font-weight:590}
+#template-copy:hover{text-decoration:underline;text-underline-offset:3px}
+#template-status:empty{display:none}
+#template-status{margin:0;font-size:14px}
+#template-url{display:block;width:100%;overflow-wrap:anywhere;resize:vertical;margin-top:5px;padding:10px;color:var(--ink);border-radius:9px;border:1px solid #94a8bf;font:inherit;font-size:16px;line-height:1.35}
 .app{background:#f3f7ff}
 .inside{display:grid;grid-template-columns:1fr auto;align-items:center;gap:9%;padding:62px 0;max-width:980px}
 .inside h2{font-size:clamp(32px,4vw,48px);margin:12px 0 16px}

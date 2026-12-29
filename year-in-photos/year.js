@@ -359,6 +359,32 @@
     }
   })
 
+  // Copy the published page URL only. Never include the photo data or the current query string.
+  const copyTemplate = $('template-copy')
+  const template = document.querySelector('link[rel="canonical"]')?.href
+  if (copyTemplate && template) {
+    const status = $('template-status')
+    const fallback = $('template-url')
+    let dismiss
+    copyTemplate.hidden = false
+    copyTemplate.addEventListener('click', async () => {
+      clearTimeout(dismiss)
+      status.textContent = ''
+      fallback.hidden = true
+      try {
+        await navigator.clipboard.writeText(template)
+        status.textContent = copyTemplate.dataset.success
+        dismiss = setTimeout(() => { status.textContent = '' }, 4000)
+      } catch {
+        status.textContent = copyTemplate.dataset.manual
+        fallback.value = template
+        fallback.hidden = false
+        fallback.focus()
+        fallback.select()
+      }
+    })
+  }
+
   sample.onload = () => { if (!count()) refresh() }
   sample.src = document.querySelector('link[rel="preload"][as="image"]').href
   refresh()

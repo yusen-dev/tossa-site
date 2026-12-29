@@ -5,6 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob:; style-src 'self'; style-src-attr 'unsafe-hashes' 'sha256-3oFxofzq3N//6J8H86e9ul4WT2OkJrtonB66gn/TLJw='; script-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
+  <meta name="apple-itunes-app" content="app-id=6845891905">
   <title>Crea gratis un collage con le 12 foto del tuo anno | Tossa</title>
   <meta name="description" content="Scegli una foto per ogni mese e crea un collage di fine anno. Regola l’inquadratura e salva un JPEG in formato 4:5 dal browser, senza registrarti né caricare foto online.">
   <meta name="theme-color" content="#f6fbff">
@@ -18,7 +19,7 @@
   <link rel="alternate" hreflang="x-default" href="https://yusen-dev.github.io/tossa-site/year-in-photos/">
   <link rel="icon" href="../../assets/tossa.png">
   <link rel="stylesheet" href="../../tossa.css">
-  <link rel="stylesheet" href="../year.css">
+  <link rel="stylesheet" href="../year.css?v=2">
   <link rel="preload" href="../sample.webp" as="image">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://yusen-dev.github.io/tossa-site/year-in-photos/it/">
@@ -50,7 +51,7 @@
   </script>
   <script type="application/json" id="year-copy">{"cover":"Un anno in foto","credit":"Creato con Tossa","loading":"Apertura foto…","full":"Tutti i mesi completi","more":"Aggiungi foto","count":"{n} di 12 · Tocca una foto per regolare l’inquadratura, spostarla o sostituirla","prompt":"Tocca un mese per aggiungere una foto","filled":"Collage del {y} con {n} mesi su 12","sample":"Esempio con dodici foto mensili","edit":"Modifica","add":"Aggiungi","editMonth":"Modifica la foto di {m}","addMonth":"Aggiungi una foto per {m}","jpegFail":"Impossibile creare il JPEG. Prova con immagini più piccole o libera memoria.","readFail":"Impossibile aprire {n} foto. Prova un JPEG o un PNG sotto i 40 MB.","extra":"Tutti i mesi sono completi. Foto in eccesso ignorate ({n}).","horizontal":"Sposta l’inquadratura a destra o sinistra","vertical":"Sposta l’inquadratura in alto o in basso","shareFail":"Qui la condivisione non è disponibile. Scegli «Salva JPEG»."}</script>
   <script src="../../tossa.js" defer></script>
-  <script src="../year.js?i18n=1" defer></script>
+  <script src="../year.js?i18n=2" defer></script>
 </head>
 <body>
   <div class="wash" aria-hidden="true"></div>
@@ -99,6 +100,14 @@
           <button type="button" id="share" class="outline" hidden>Condividi</button>
         </div>
         <p class="small" id="spec">2160 × 2700 pixel · 4:5 · Salva prima di lasciare questa pagina.</p>
+        <div class="template-link">
+          <button type="button" id="template-copy" data-success="Link copiato, senza le tue foto." data-manual="Copia questo link per condividere il modello vuoto." hidden>
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="m9 15 6-6m-5-1 3-3a4.24 4.24 0 0 1 6 6l-3 3m-2 2-3 3a4.24 4.24 0 1 1-6-6l3-3"/></svg>
+            Copia il link al modello vuoto
+          </button>
+          <p class="small" role="status" id="template-status"></p>
+          <textarea readonly hidden rows="3" id="template-url" spellcheck="false" aria-label="Copia il link al modello vuoto"></textarea>
+        </div>
       </div>
     </section>
     <section class="app" aria-labelledby="organize">
