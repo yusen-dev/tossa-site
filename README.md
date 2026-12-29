@@ -20,6 +20,7 @@ Tossa runs on iPhone with iOS 26 or later in the US, EU, UK, Norway and Switzerl
 
 ## Guides and support
 
+- [Make a free year-in-photos collage](https://yusen-dev.github.io/tossa-site/year-in-photos/) with one pick per month. The tool keeps your photos on your device.
 - [How to find similar photos when Duplicates is missing](https://yusen-dev.github.io/tossa-site/find-similar-photos-iphone/)
 - [Organize your iPhone camera roll in five minutes](https://yusen-dev.github.io/tossa-site/organize-iphone-photos/)
 - [Support](https://yusen-dev.github.io/tossa-site/support/) · [Privacy](https://yusen-dev.github.io/tossa-site/privacy/) · [Press kit and screenshots](https://yusen-dev.github.io/tossa-site/press/)
