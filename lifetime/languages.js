@@ -45,7 +45,9 @@ window.tossaLanguages = {
     "private": "请勿分享密钥或兑换码。清除网站数据或关闭无痕窗口可能导致无法取回兑换码。安装、购买及兑换由 Apple 处理。",
     "about": "关于 Tossa",
     "appPrivacy": "App 隐私",
-    "help": "支持"
+    "help": "支持",
+    "findTitle": "商店里找不到 Tossa？",
+    "find": "如果链接跳到商店首页，请在 iPhone 的 App Store 里搜索「Tossa」，认准上方的蓝色图标。请核对 Apple 账户的商店地区。国区、港区和台区未上架，确认能安装后再领码。"
   },
   "de": {
     "lang": "Sprache",
@@ -93,7 +95,9 @@ window.tossaLanguages = {
     "private": "Halte Schlüssel und Code geheim. Das Löschen von Websitedaten oder Schließen privater Fenster kann den erneuten Abruf verhindern. Apple verwaltet Installation, Kauf und Einlösung.",
     "about": "Über Tossa",
     "appPrivacy": "Datenschutz",
-    "help": "Hilfe"
+    "help": "Hilfe",
+    "findTitle": "Tossa wird im App Store nicht angezeigt?",
+    "find": "Öffnet sich „Heute“? Suche im App Store auf dem iPhone nach „Tossa“. Achte auf das blaue Symbol oben. Prüfe, ob dein Apple Account zu einer der genannten Regionen gehört. Hol dir den Code erst, wenn du Tossa installieren kannst."
   },
   "fr": {
     "lang": "Langue",
@@ -141,7 +145,9 @@ window.tossaLanguages = {
     "private": "Gardez la clé et le code privés. Effacer les données du site ou fermer une fenêtre privée peut empêcher la récupération du code. Apple gère l’installation, les achats et l’utilisation des codes.",
     "about": "À propos de Tossa",
     "appPrivacy": "Confidentialité",
-    "help": "Assistance"
+    "help": "Assistance",
+    "findTitle": "Tossa est introuvable dans l’App Store ?",
+    "find": "Si le lien ouvre l’onglet Aujourd’hui, recherchez « Tossa » dans l’App Store de votre iPhone. Repérez l’icône bleue ci-dessus. Vérifiez que la région de votre compte Apple figure dans la liste. Demandez un code uniquement si vous pouvez installer Tossa."
   },
   "es": {
     "lang": "Idioma",
@@ -189,7 +195,9 @@ window.tossaLanguages = {
     "private": "No compartas la clave ni el código. Borrar los datos del sitio o cerrar una ventana privada puede impedir recuperar el código. Apple gestiona las instalaciones, las compras y el canje.",
     "about": "Acerca de Tossa",
     "appPrivacy": "Privacidad",
-    "help": "Ayuda"
+    "help": "Ayuda",
+    "findTitle": "¿No encuentras Tossa en el App Store?",
+    "find": "Si el enlace abre la pestaña Hoy, busca «Tossa» en el App Store del iPhone e identifica el icono azul de arriba. Comprueba que la región de tu cuenta de Apple aparezca en la lista. Solicita un código solo si puedes instalar Tossa."
   },
   "it": {
     "lang": "Lingua",
@@ -237,6 +245,8 @@ window.tossaLanguages = {
     "private": "Non condividere chiave e codice. Cancellare i dati del sito o chiudere una finestra privata può impedire il recupero. Apple gestisce installazioni, acquisti e riscatti.",
     "about": "Informazioni",
     "appPrivacy": "Privacy",
-    "help": "Assistenza"
+    "help": "Assistenza",
+    "findTitle": "Non trovi Tossa sull’App Store?",
+    "find": "Se il link apre il pannello Oggi, cerca “Tossa” nell’App Store del tuo iPhone. Cerca l’icona blu qui sopra. Verifica che il tuo Apple Account sia associato a una delle aree indicate. Richiedi il codice solo se puoi installare Tossa."
   }
 };
