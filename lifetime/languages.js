@@ -47,7 +47,10 @@ window.tossaLanguages = {
     "appPrivacy": "App 隐私",
     "help": "支持",
     "findTitle": "商店里找不到 Tossa？",
-    "find": "如果链接跳到商店首页，请在 iPhone 的 App Store 里搜索「Tossa」，认准上方的蓝色图标。请核对 Apple 账户的商店地区。国区、港区和台区未上架，确认能安装后再领码。"
+    "find": "如果链接跳到商店首页，请在 iPhone 的 App Store 里搜索「Tossa」，认准上方的蓝色图标。请核对 Apple 账户的商店地区。国区、港区和台区未上架，确认能安装后再领码。",
+    "sample": "用十张示例照片试试 Tossa",
+    "sharePage": "分享活动页面",
+    "shareNote": "只分享公开链接，不会附上你的兑换码。"
   },
   "de": {
     "lang": "Sprache",
@@ -97,7 +100,10 @@ window.tossaLanguages = {
     "appPrivacy": "Datenschutz",
     "help": "Hilfe",
     "findTitle": "Tossa wird im App Store nicht angezeigt?",
-    "find": "Öffnet sich „Heute“? Suche im App Store auf dem iPhone nach „Tossa“. Achte auf das blaue Symbol oben. Prüfe, ob dein Apple Account zu einer der genannten Regionen gehört. Hol dir den Code erst, wenn du Tossa installieren kannst."
+    "find": "Öffnet sich „Heute“? Suche im App Store auf dem iPhone nach „Tossa“. Achte auf das blaue Symbol oben. Prüfe, ob dein Apple Account zu einer der genannten Regionen gehört. Hol dir den Code erst, wenn du Tossa installieren kannst.",
+    "sample": "Tossa mit zehn Beispielfotos testen",
+    "sharePage": "Angebotsseite teilen",
+    "shareNote": "Du teilst nur den öffentlichen Link. Dein Code bleibt privat."
   },
   "fr": {
     "lang": "Langue",
@@ -147,7 +153,10 @@ window.tossaLanguages = {
     "appPrivacy": "Confidentialité",
     "help": "Assistance",
     "findTitle": "Tossa est introuvable dans l’App Store ?",
-    "find": "Si le lien ouvre l’onglet Aujourd’hui, recherchez « Tossa » dans l’App Store de votre iPhone. Repérez l’icône bleue ci-dessus. Vérifiez que la région de votre compte Apple figure dans la liste. Demandez un code uniquement si vous pouvez installer Tossa."
+    "find": "Si le lien ouvre l’onglet Aujourd’hui, recherchez « Tossa » dans l’App Store de votre iPhone. Repérez l’icône bleue ci-dessus. Vérifiez que la région de votre compte Apple figure dans la liste. Demandez un code uniquement si vous pouvez installer Tossa.",
+    "sample": "Essayer Tossa avec dix photos d’exemple",
+    "sharePage": "Partager la page de l’offre",
+    "shareNote": "Seul le lien public est partagé. Votre code reste privé."
   },
   "es": {
     "lang": "Idioma",
@@ -197,7 +206,10 @@ window.tossaLanguages = {
     "appPrivacy": "Privacidad",
     "help": "Ayuda",
     "findTitle": "¿No encuentras Tossa en el App Store?",
-    "find": "Si el enlace abre la pestaña Hoy, busca «Tossa» en el App Store del iPhone e identifica el icono azul de arriba. Comprueba que la región de tu cuenta de Apple aparezca en la lista. Solicita un código solo si puedes instalar Tossa."
+    "find": "Si el enlace abre la pestaña Hoy, busca «Tossa» en el App Store del iPhone e identifica el icono azul de arriba. Comprueba que la región de tu cuenta de Apple aparezca en la lista. Solicita un código solo si puedes instalar Tossa.",
+    "sample": "Probar Tossa con diez fotos de ejemplo",
+    "sharePage": "Compartir la página de la oferta",
+    "shareNote": "Solo se comparte el enlace público. Tu código es privado."
   },
   "it": {
     "lang": "Lingua",
@@ -247,6 +259,9 @@ window.tossaLanguages = {
     "appPrivacy": "Privacy",
     "help": "Assistenza",
     "findTitle": "Non trovi Tossa sull’App Store?",
-    "find": "Se il link apre il pannello Oggi, cerca “Tossa” nell’App Store del tuo iPhone. Cerca l’icona blu qui sopra. Verifica che il tuo Apple Account sia associato a una delle aree indicate. Richiedi il codice solo se puoi installare Tossa."
+    "find": "Se il link apre il pannello Oggi, cerca “Tossa” nell’App Store del tuo iPhone. Cerca l’icona blu qui sopra. Verifica che il tuo Apple Account sia associato a una delle aree indicate. Richiedi il codice solo se puoi installare Tossa.",
+    "sample": "Prova Tossa con dieci foto di esempio",
+    "sharePage": "Condividi la pagina dell’offerta",
+    "shareNote": "Condividi solo il link pubblico. Il tuo codice resta privato."
   }
 };

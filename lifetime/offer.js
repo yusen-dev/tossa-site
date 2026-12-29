@@ -50,8 +50,40 @@ function applyLanguage(){
  document.querySelector('footer a').href=home;
 }
 applyLanguage();
+const demoLocale=lang==='en'?'':(lang==='zh'?'zh-hans':lang)+'/';
+if(el('sampleReview'))el('sampleReview').href='../try/'+demoLocale;
+
+// This is the entire share payload. Never reuse the current URL, claim data or displayed text.
+const publicOffer='https://yusen-dev.github.io/tossa-site/lifetime/?from=social';
+let shareUntil=0;
+function updateSharing(state){
+ if(!el('shareOffer'))return;
+ shareUntil=state.phase==='open'&&state.total<state.cap&&typeof navigator.share==='function'?state.closeAt:0;
+ el('shareOffer').hidden=Date.now()>=shareUntil;
+}
+if(el('sendLink'))el('sendLink').onclick=async()=>{
+ if(Date.now()>=shareUntil){el('shareOffer').hidden=true;return}
+ try{
+  await navigator.share({url:publicOffer});
+ }catch(e){
+  if(e.name!=='AbortError')el('shareOffer').hidden=true;
+ }
+};
 
 let ready=false,busy=false;
+let boundaryTimer;
+function refreshAtDeadline(s){
+ if(typeof setTimeout!=='function')return;
+ clearTimeout(boundaryTimer);
+ const at=s.phase==='open'?s.closeAt:s.code?s.redeemBy:0;
+ const changes=Number(at)-Date.now();
+ if(changes>0&&changes<2147480000){
+  boundaryTimer=setTimeout(()=>{
+   updateSharing({});
+   if(!busy)check();
+  },changes+250);
+ }
+}
 const getKey=()=>{try{return localStorage.getItem(localKey)||''}catch{return ''}};
 const setText=(id,v)=>{el(id).textContent=v};
 const enabled=()=>{el('claim').disabled=busy||!ready||!el('eligible').checked};
@@ -69,6 +101,8 @@ el('redeem').addEventListener('click',()=>tap('redeem'));
 el('eligible').onchange=enabled;
 el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('value').textContent);setText('copyhint',copyFor('copied','Copied'))}catch{const r=document.createRange();r.selectNodeContents(el('value'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);setText('copyhint',copyFor('select','Select Copy to save your code'))}};
 function show(s){
+ updateSharing(s);
+ refreshAtDeadline(s);
  const issued=/^[A-Z0-9]{18}$/.test(s.code||'');
  ready=s.phase==='open'&&!issued;
  display('qr',ready||s.phase==='soon');
@@ -99,7 +133,7 @@ function show(s){
 async function check(claim=false){
  if(busy)return;
  if(claim&&(!el('eligible').checked||!ready))return;
- busy=true;enabled();display('error',false);
+ busy=true;enabled();display('error',false);updateSharing({});
  try{
   let key=getKey();if(!/^[a-f0-9]{64}$/.test(key))key='';
   if(claim&&!key){

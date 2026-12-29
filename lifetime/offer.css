@@ -54,3 +54,10 @@ html:not(:lang(en)) h1{font-size:clamp(29px,7.2vw,40px);line-height:1.13;letter-
 html:lang(zh) h1{line-height:1.27;letter-spacing:-.035em}
 html:lang(zh) .deck,html:lang(zh) p{line-height:1.65}
 @media(max-width:370px){html:not(:lang(en)) h1{font-size:26px}}
+
+.offer-actions{display:grid;gap:11px;text-align:center;margin-top:20px;padding-top:13px;border-top:1px solid var(--line);font-size:14px}
+.offer-actions a,.offer-actions button{display:inline-flex;align-items:center;justify-content:center;margin:0 auto;color:var(--blue);font:inherit;font-weight:600;border:0;min-height:38px;padding:5px 8px;background:none;cursor:pointer;text-decoration:none}
+.offer-actions a:hover,.offer-actions button:hover{text-decoration:underline}
+#shareOffer{display:grid;gap:3px}
+#shareOffer button{border:1px solid #b0c2e7;border-radius:20px;padding:9px 20px}
+#shareOffer small{color:var(--muted);font-size:12px;line-height:1.45;margin-top:4px}
