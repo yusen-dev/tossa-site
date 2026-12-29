@@ -132,3 +132,33 @@ dialog p{margin:12px 9px 5px;color:var(--copy);font-size:14px}
  .watch,.badge,.nav-get{transition:filter .2s,background .2s}
  .features button{transition:color .15s}
 }
+.languages{justify-content:center;gap:10px 24px;flex-wrap:wrap;padding:20px 0 28px;font-size:14px}
+.languages a{color:var(--copy)}
+.languages span{color:var(--blue)}
+.translated h1{font-size:clamp(42px,6.1vw,84px);letter-spacing:-.055em;line-height:1.04}
+:lang(fr).translated h1{font-size:clamp(38px,5.2vw,68px)}
+.translated .os{color:var(--copy);font-size:15px;font-weight:600}
+.translated:lang(zh-Hans) h1{line-height:1.14;letter-spacing:-.037em}
+.translated:lang(zh-Hans) h2,.translated:lang(zh-Hans) h3{letter-spacing:-.02em}
+.local{padding:68px 0 65px;max-width:960px}
+.local .end{margin-top:44px}
+.local-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:60px;row-gap:32px;margin:42px 0}
+.local p{color:var(--copy);line-height:1.65}
+.local-grid h3{line-height:1.18;margin-bottom:12px;font-size:24px}
+.local>p{margin-bottom:20px}
+.local details:first-of-type{border-top:1px solid var(--rule);margin-top:33px}
+@media(max-width:740px){
+ .languages{gap:10px 20px}
+ .local-grid{grid-template-columns:1fr;gap:26px;margin:30px 0 26px}
+ .local p{font-size:16px}
+ .local-grid h3{font-size:21px}
+ .translated h1{font-size:clamp(36px,11.5vw,70px)}
+ .translated:lang(fr) h1{font-size:clamp(33px,10vw,56px)}
+ .translated:lang(zh-Hans) h1{font-size:clamp(45px,13.4vw,68px)}
+ .translated footer nav{flex-wrap:wrap;justify-content:center;gap:12px}
+ .translated .small{font-size:13px}
+}
+@media(max-width:365px){
+ .translated .top nav{font-size:12px;gap:9px}
+ .translated .nav-get{padding:7px 9px}
+}
