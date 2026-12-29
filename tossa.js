@@ -1,4 +1,12 @@
 (() => {
+  const showAnswer = () => {
+    if (location.hash !== '#best') return
+    const answer = document.querySelector('details#best')
+    if (answer) answer.open = true
+  }
+  showAnswer()
+  window.addEventListener('hashchange', showAnswer)
+
   const offer = document.querySelector('[data-offer]')
   if (offer) {
     const displayOffer = () => {
