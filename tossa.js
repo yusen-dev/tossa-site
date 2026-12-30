@@ -7,23 +7,6 @@
   showAnswer()
   window.addEventListener('hashchange', showAnswer)
 
-  const offer = document.querySelector('[data-offer], #offer')
-  if (offer) {
-    const open = Date.parse('2026-12-29T06:05:00Z')
-    const close = Date.parse('2026-12-30T04:45:00Z')
-    let timer
-    const displayOffer = () => {
-      const now = Date.now()
-      offer.hidden = now < open || now >= close
-      const delay = (now < open ? open : close) - now
-      if (timer) window.clearTimeout(timer)
-      if (delay > 0 && delay < 2147483647 && window.setTimeout) timer = window.setTimeout(displayOffer, delay)
-    }
-    displayOffer()
-    window.addEventListener('pageshow', displayOffer)
-    document.addEventListener('visibilitychange', displayOffer)
-  }
-
   const store = document.querySelector('.top .nav-get')
   if (store && document.currentScript?.src && typeof HTMLDialogElement !== 'undefined') {
     const labels = {
